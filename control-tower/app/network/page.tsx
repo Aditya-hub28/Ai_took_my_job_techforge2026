@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import GraphControls from "../components/graph/GraphControls";
 import { NodeInspector } from "../components/graph/NodeInspector";
 import Navbar from "../components/Navbar";
@@ -12,6 +13,42 @@ const FraudGraph3D = dynamic(
   () => import("../components/graph/FraudGraph3D"),
   { ssr: false }
 );
+
+/** Turns a crashed 3D canvas into a sentence with a way forward. */
+class GraphBoundary extends React.Component<
+  { children: React.ReactNode },
+  { failed: boolean }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { failed: false };
+  }
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    if (this.state.failed) return <GraphUnavailable reason="The 3D network stopped while drawing." />;
+    return this.props.children;
+  }
+}
+
+function GraphUnavailable({ reason }: { reason: string }) {
+  return (
+    <div className="flex h-full flex-col items-center justify-center gap-3 px-8 text-center">
+      <p className="text-[15px] font-semibold text-white">The 3D network cannot be drawn here.</p>
+      <p className="max-w-[520px] text-[14px] leading-relaxed text-[#8A929E]">
+        {reason} The 3D view needs a WebGL canvas. Every account and transfer in it is also on the money-flow
+        screen, drawn in 2D.
+      </p>
+      <Link
+        href="/flow"
+        className="rounded-md bg-white px-3.5 py-2 text-[14px] font-semibold text-[#07080A] hover:bg-[#E7EAF0]"
+      >
+        Open the money-flow view
+      </Link>
+    </div>
+  );
+}
 
 export default function NetworkPage() {
   // ── Node selection ──
@@ -26,6 +63,19 @@ export default function NetworkPage() {
 
   // ── Stats lifted from graph ──
   const [stats, setStats] = useState({ totalNodes: 0, fraudNodes: 0, rings: 0 });
+
+  // The 3D canvas needs WebGL; check before mounting so a machine without it
+  // gets a sentence instead of a blank screen.
+  const [webgl, setWebgl] = useState<boolean | null>(null);
+  useEffect(() => {
+    try {
+      const canvas = document.createElement("canvas");
+      const ok = !!(canvas.getContext("webgl") || canvas.getContext("experimental-webgl"));
+      setWebgl(ok);
+    } catch {
+      setWebgl(false);
+    }
+  }, []);
 
   const handleSearch = useCallback(() => {
     setSearchTrigger(searchId.trim());
@@ -64,15 +114,23 @@ export default function NetworkPage() {
 
         {/* 3D Graph canvas — fills remaining space */}
         <div className="flex-1 relative min-w-0 min-h-0">
-          <FraudGraph3D
-            onNodeSelect={setSelectedNode}
-            selectedNode={selectedNode}
-            riskThreshold={riskThreshold}
-            showOnlyFraud={showOnlyFraud}
-            showOnlyRings={showOnlyRings}
-            searchId={searchTrigger}
-            onStatsUpdate={setStats}
-          />
+          {webgl === null ? (
+            <p className="px-6 py-10 text-[14px] text-[#8A929E]">Checking whether this browser can draw the 3D view…</p>
+          ) : webgl ? (
+            <GraphBoundary>
+              <FraudGraph3D
+                onNodeSelect={setSelectedNode}
+                selectedNode={selectedNode}
+                riskThreshold={riskThreshold}
+                showOnlyFraud={showOnlyFraud}
+                showOnlyRings={showOnlyRings}
+                searchId={searchTrigger}
+                onStatsUpdate={setStats}
+              />
+            </GraphBoundary>
+          ) : (
+            <GraphUnavailable reason="This browser reported no WebGL support." />
+          )}
         </div>
 
         {/* Right panel: node inspector */}
