@@ -1,0 +1,258 @@
+{
+  "method": {
+    "name": "MuleHunter-style supervised scoring, reimplemented",
+    "split": {
+      "feature_window": "2022/09/01 to 2022/09/07",
+      "label_window": "2022/09/08 to 2022/09/10",
+      "excluded_tail": "2022/09/11 to 2022/09/18 (in this release the days after the main period are almost entirely labelled laundering, so they are not a fair test window)",
+      "accounts_scored": 361433
+    },
+    "features": [
+      "log inbound transfers",
+      "log outbound transfers",
+      "log money in",
+      "log money out",
+      "pass-through ratio",
+      "two-way transfers with a counterparty",
+      "fan-out breadth",
+      "busiest-hour share",
+      "night share",
+      "largest transfer share of outflow",
+      "log distinct payees",
+      "log distinct payers"
+    ],
+    "label": "account touched a transfer labelled laundering inside the future window",
+    "model": "L2 logistic regression, class-weighted, fit in numpy",
+    "rule_baseline": "pass-through at or above 0.90 and at least 5 outbound transfers",
+    "alert_budget_pct": 1.0
+  },
+  "model": {
+    "alert_rate_pct": 1.0,
+    "alerts": 3614,
+    "precision_pct": 1.688,
+    "recall_pct": 2.858,
+    "value_recall_pct": 0.329,
+    "base_rate_pct": 0.5904
+  },
+  "rule_baseline": {
+    "alert_rate_pct": 1.0,
+    "alerts": 3614,
+    "precision_pct": 1.411,
+    "recall_pct": 2.39,
+    "value_recall_pct": 0.376,
+    "base_rate_pct": 0.5904
+  },
+  "weights": [
+    {
+      "feature": "log inbound transfers",
+      "weight": -0.2982
+    },
+    {
+      "feature": "log outbound transfers",
+      "weight": -0.2063
+    },
+    {
+      "feature": "log money in",
+      "weight": 0.4324
+    },
+    {
+      "feature": "log money out",
+      "weight": -0.2059
+    },
+    {
+      "feature": "pass-through ratio",
+      "weight": 0.3963
+    },
+    {
+      "feature": "two-way transfers with a counterparty",
+      "weight": 0.3815
+    },
+    {
+      "feature": "fan-out breadth",
+      "weight": -0.3977
+    },
+    {
+      "feature": "busiest-hour share",
+      "weight": -0.2017
+    },
+    {
+      "feature": "night share",
+      "weight": -0.0221
+    },
+    {
+      "feature": "largest transfer share of outflow",
+      "weight": -0.1276
+    },
+    {
+      "feature": "log distinct payees",
+      "weight": 0.4731
+    },
+    {
+      "feature": "log distinct payers",
+      "weight": 0.1503
+    }
+  ],
+  "daily": [
+    {
+      "date": "2022/09/01",
+      "transfers": 1114921,
+      "laundering_transfers": 322,
+      "accounts_active": 437073,
+      "mean_score": 0.5144,
+      "share_scored_above_045_pct": 71.131
+    },
+    {
+      "date": "2022/09/02",
+      "transfers": 754449,
+      "laundering_transfers": 408,
+      "accounts_active": 353448,
+      "mean_score": 0.4408,
+      "share_scored_above_045_pct": 56.393
+    },
+    {
+      "date": "2022/09/03",
+      "transfers": 207382,
+      "laundering_transfers": 391,
+      "accounts_active": 147077,
+      "mean_score": 0.5065,
+      "share_scored_above_045_pct": 68.13
+    },
+    {
+      "date": "2022/09/04",
+      "transfers": 207430,
+      "laundering_transfers": 407,
+      "accounts_active": 147157,
+      "mean_score": 0.5064,
+      "share_scored_above_045_pct": 68.144
+    },
+    {
+      "date": "2022/09/06",
+      "transfers": 482089,
+      "laundering_transfers": 531,
+      "accounts_active": 224616,
+      "mean_score": 0.5088,
+      "share_scored_above_045_pct": 69.137
+    },
+    {
+      "date": "2022/09/05",
+      "transfers": 482650,
+      "laundering_transfers": 471,
+      "accounts_active": 225040,
+      "mean_score": 0.5089,
+      "share_scored_above_045_pct": 69.159
+    },
+    {
+      "date": "2022/09/07",
+      "transfers": 482751,
+      "laundering_transfers": 497,
+      "accounts_active": 225074,
+      "mean_score": 0.5089,
+      "share_scored_above_045_pct": 69.143
+    },
+    {
+      "date": "2022/09/08",
+      "transfers": 482773,
+      "laundering_transfers": 539,
+      "accounts_active": 225170,
+      "mean_score": 0.5101,
+      "share_scored_above_045_pct": 69.586
+    },
+    {
+      "date": "2022/09/09",
+      "transfers": 654467,
+      "laundering_transfers": 514,
+      "accounts_active": 346684,
+      "mean_score": 0.4427,
+      "share_scored_above_045_pct": 56.807
+    },
+    {
+      "date": "2022/09/10",
+      "transfers": 208325,
+      "laundering_transfers": 442,
+      "accounts_active": 148023,
+      "mean_score": 0.5082,
+      "share_scored_above_045_pct": 68.659
+    },
+    {
+      "date": "2022/09/11",
+      "transfers": 396,
+      "laundering_transfers": 232,
+      "accounts_active": 339,
+      "mean_score": 0.5556,
+      "share_scored_above_045_pct": 83.513
+    },
+    {
+      "date": "2022/09/13",
+      "transfers": 184,
+      "laundering_transfers": 106,
+      "accounts_active": 146,
+      "mean_score": 0.5515,
+      "share_scored_above_045_pct": 85.366
+    },
+    {
+      "date": "2022/09/12",
+      "transfers": 281,
+      "laundering_transfers": 170,
+      "accounts_active": 239,
+      "mean_score": 0.5396,
+      "share_scored_above_045_pct": 78.325
+    },
+    {
+      "date": "2022/09/14",
+      "transfers": 121,
+      "laundering_transfers": 70,
+      "accounts_active": 95,
+      "mean_score": 0.5579,
+      "share_scored_above_045_pct": 83.544
+    },
+    {
+      "date": "2022/09/15",
+      "transfers": 46,
+      "laundering_transfers": 28,
+      "accounts_active": 38,
+      "mean_score": 0.5419,
+      "share_scored_above_045_pct": 78.788
+    },
+    {
+      "date": "2022/09/16",
+      "transfers": 46,
+      "laundering_transfers": 26,
+      "accounts_active": 35,
+      "mean_score": 0.5864,
+      "share_scored_above_045_pct": 89.286
+    },
+    {
+      "date": "2022/09/17",
+      "transfers": 23,
+      "laundering_transfers": 15,
+      "accounts_active": 21,
+      "mean_score": 0.5978,
+      "share_scored_above_045_pct": 88.235
+    },
+    {
+      "date": "2022/09/18",
+      "transfers": 11,
+      "laundering_transfers": 8,
+      "accounts_active": 10,
+      "mean_score": 0.5756,
+      "share_scored_above_045_pct": 100.0
+    }
+  ],
+  "citations": [
+    {
+      "claim": "MuleHunter.ai is a supervised ML model for near-real-time mule account identification, learning patterns from data, with higher accuracy than traditional systems.",
+      "source": "RBI Annual Report 2024-25, para VI.54",
+      "url": "https://rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1436"
+    },
+    {
+      "claim": "The model was piloted by RBIH with two large public sector banks.",
+      "source": "RBI Statement on Developmental and Regulatory Policies, 6 December 2024, item 10 (Press Release 2024-2025/1648)",
+      "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=59245"
+    },
+    {
+      "claim": "Published process chapters cover label dates and offsets, a training window, a test split that mimics the future, class imbalance, threshold setting, pre- and post-scoring rules, and value recall. The detailed chapters are behind a login, so no internals are reproduced here.",
+      "source": "RBIH MuleHunter.ai documentation index",
+      "url": "https://docs.rbihub.in/mule-hunter"
+    }
+  ]
+}
