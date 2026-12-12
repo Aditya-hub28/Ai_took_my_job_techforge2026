@@ -2192,16 +2192,9 @@ export default function FraudDashboard() {
 
   const SidebarContent = () => (
     <>
-      <div className="mb-7 px-3">
-        <div className="flex items-center gap-2.5 mb-1">
-          <div className="w-6 h-6 rounded-lg bg-[#CAFF33]/15 border border-[#CAFF33]/25 flex items-center justify-center">
-            <div className="w-2.5 h-2.5 rounded-sm bg-[#CAFF33]" />
-          </div>
-          <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/70">MuleTrace AI</p>
-            <p className="text-[9px] text-white/60 font-mono">Fraud Intelligence</p>
-          </div>
-        </div>
+      <div className="mb-5 px-3">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/60">Model workspace</p>
+        <p className="mt-1 text-[12px] leading-snug text-white/40">Checks and models, grouped. Everything else is in the bar above.</p>
         <span className={`mt-2 inline-flex items-center gap-1.5 rounded border px-2 py-1 text-[8.5px] font-bold uppercase tracking-[0.12em] ${stats ? "border-[#1D3A2C] bg-[#0D1913] text-[#6FD3A2]" : "border-[#4A3F22] bg-[#1A160D] text-[#E9C46A]"}`}>
           <span className={`h-1.5 w-1.5 rounded-full ${stats ? "bg-[#3FBF7F]" : "bg-[#E9A23B]"}`} />
           {stats ? "Live stats" : "Sample data"}
@@ -2209,20 +2202,16 @@ export default function FraudDashboard() {
       </div>
 
       <nav className="flex-1 space-y-1">
-        <RailLink href="/queue" label="Queue" icon={ListOrdered} onClick={() => setSidebarOpen(false)} />
         <RailGroup label="Cases" icon={ShieldAlert}
           open={openGroup === "Cases"}
           onToggle={() => setOpenGroup(openGroup === "Cases" ? null : "Cases")}
           items={CASE_TABS} active={active}
           onSelect={(id) => { setActive(id); setSidebarOpen(false); }} />
-        <RailLink href="/network" label="Network" icon={Share2} onClick={() => setSidebarOpen(false)} />
-        <RailLink href="/flow" label="Money flow" icon={GitBranch} onClick={() => setSidebarOpen(false)} />
         <RailGroup label="Models" icon={Cpu}
           open={openGroup === "Models"}
           onToggle={() => setOpenGroup(openGroup === "Models" ? null : "Models")}
           items={MODEL_TABS} active={active}
           onSelect={(id) => { setActive(id); setSidebarOpen(false); }} />
-        <RailLink href="/demo" label="Payment demo" icon={PlayCircle} onClick={() => setSidebarOpen(false)} />
       </nav>
 
 
