@@ -13,9 +13,10 @@ import {
   PlayCircle,
   Search,
   Database,
+  Radar,
 } from "lucide-react";
 
-export type ConsoleNav = "queue" | "network" | "flow" | "models" | "audit" | "demo" | "datasets";
+export type ConsoleNav = "queue" | "network" | "flow" | "models" | "audit" | "demo" | "datasets" | "mulehunter";
 export type DataSource = "live" | "sample" | "unknown";
 
 const NAV: { id: ConsoleNav; label: string; href: string; icon: React.ElementType }[] = [
@@ -23,6 +24,7 @@ const NAV: { id: ConsoleNav; label: string; href: string; icon: React.ElementTyp
   { id: "network", label: "Network", href: "/network", icon: Share2 },
   { id: "flow", label: "Money flow", href: "/flow", icon: GitBranch },
   { id: "datasets", label: "Datasets", href: "/datasets", icon: Database },
+  { id: "mulehunter", label: "MuleHunter method", href: "/mulehunter", icon: Radar },
   { id: "models", label: "Models", href: "/dashboard?tab=gnn", icon: Cpu },
   { id: "audit", label: "Audit log", href: "/dashboard?tab=blockchain", icon: ScrollText },
   { id: "demo", label: "Payment demo", href: "/demo", icon: PlayCircle },
