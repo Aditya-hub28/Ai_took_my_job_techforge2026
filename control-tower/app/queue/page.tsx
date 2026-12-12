@@ -342,9 +342,15 @@ export default function QueuePage() {
                 <PrimaryButton onClick={open} className="w-full">
                   Open case for {current.account.split("_")[0]}
                 </PrimaryButton>
-                <GhostButton onClick={flow} className="mt-2 w-full">
-                  See where the money went
-                </GhostButton>
+                {publicDataset ? (
+                  <p className="mt-2 rounded border border-[#1C2027] bg-[#0A0C0F] px-3 py-2 text-center text-[12px] leading-snug text-[#8A929E]">
+                    The money-flow view is built for the sample network only. It is not drawn for public accounts yet.
+                  </p>
+                ) : (
+                  <GhostButton onClick={flow} className="mt-2 w-full">
+                    See where the money went
+                  </GhostButton>
+                )}
                 <p className="mt-2 text-center text-[12px] text-[#5A6270]">
                   j / k to move · Enter to open · ? for shortcuts
                 </p>
