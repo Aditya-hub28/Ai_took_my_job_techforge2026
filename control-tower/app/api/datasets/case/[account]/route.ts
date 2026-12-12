@@ -172,6 +172,23 @@ export async function GET(_req: Request, ctx: { params: Promise<{ account: strin
     { tool: "check_dataset_label", status: "COMPLETED", durationMs: 1, recordCount: 1 },
   ];
 
+  // The prepared table keeps every account that belongs to a known ring, so the
+  // members below are the ring as the dataset records it, not a sample of it.
+  const ringMembers = ringId
+    ? rows
+        .filter((r) => r.ring === ringId)
+        .map((r) => {
+          const s = Number(r.score);
+          return {
+            account: r.account,
+            score: s,
+            decision: s >= 0.75 ? "BLOCK" : s >= 0.45 ? "REVIEW" : "APPROVE",
+            labelled: r.ground_truth_laundering === "1",
+          };
+        })
+        .sort((a, b) => b.score - a.score)
+    : [];
+
   const kept = Math.max(0, inAmount - outAmount);
   const findings = [
     `Pass-through ${(passThrough * 100).toFixed(0)}% on ${money(inAmount)} received.`,
@@ -200,6 +217,8 @@ export async function GET(_req: Request, ctx: { params: Promise<{ account: strin
       targetAmount: outAmount,
       steps,
       evidence,
+      ringMembers,
+      ringMemberTotal: ring ? ring.accounts : 0,
       auditTrail: [
         {
           action: "case opened",

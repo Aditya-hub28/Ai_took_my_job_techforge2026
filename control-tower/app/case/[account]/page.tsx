@@ -76,6 +76,10 @@ export default function CasePage() {
   const [noteText, setNoteText] = useState("");
   const [recorded, setRecorded] = useState<string | null>(null);
   const [auditExtra, setAuditExtra] = useState<{ action: string; timestamp: string; actor: string; note: string }[]>([]);
+  const [ring, setRing] = useState<{
+    members: { account: string; score: number; decision: string; labelled: boolean }[];
+    total: number;
+  } | null>(null);
 
   useEffect(() => {
     if (!account) return;
@@ -92,6 +96,12 @@ export default function CasePage() {
         if (!alive) return;
         if (!d.case) throw new Error(d.error ?? "No case returned");
         setData(d.case);
+        const members = d.case.ringMembers;
+        setRing(
+          Array.isArray(members) && members.length > 1
+            ? { members, total: Number(d.case.ringMemberTotal ?? members.length) }
+            : null,
+        );
         if (wantsPublic) {
           setSource("public");
           setDatasetInfo(d.dataset ?? null);
@@ -289,10 +299,47 @@ export default function CasePage() {
                   </div>
                 ))}
 
+                {ring && (
+                  <div className="mt-4 rounded-lg border border-[#2A313B] bg-[#12151A] px-4 py-3">
+                    <p className="text-[13px] font-semibold text-white">
+                      Same laundering attempt · {ring.members.length} of {ring.total} accounts are in the prepared table
+                    </p>
+                    <p className="mt-1 text-[13px] leading-relaxed text-[#9AA3B0]">
+                      The dataset&apos;s own patterns file puts these accounts in the same attempt. Open them one after
+                      another and the whole ring gets walked instead of judged one account at a time. The score and the
+                      label here are the same numbers used on this page.
+                    </p>
+                    <div className="mt-2 divide-y divide-[#14181E]">
+                      {ring.members.slice(0, 25).map((m) => (
+                        <div key={m.account} className="flex flex-wrap items-center gap-3 py-1.5">
+                          <Link
+                            href={`/case/${encodeURIComponent(m.account)}?d=ibm`}
+                            className="font-mono text-[13px] text-[#8FB7F5] underline decoration-[#2A3B57] underline-offset-2 hover:text-white"
+                          >
+                            {m.account}
+                          </Link>
+                          {m.account === account && <span className="text-[12px] text-[#6B7381]">(this account)</span>}
+                          <span className="font-mono text-[13px] text-[#E7EAF0]">score {m.score.toFixed(2)}</span>
+                          <Chip tone={m.decision === "BLOCK" ? "danger" : m.decision === "REVIEW" ? "warn" : "neutral"}>
+                            {m.decision}
+                          </Chip>
+                          <span className="text-[12px] text-[#9AA3B0]">
+                            {m.labelled ? "dataset label: laundering-linked" : "dataset label: not labelled"}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                    {ring.members.length > 25 && (
+                      <p className="mt-2 text-[12px] text-[#6B7381]">
+                        Showing the 25 highest scoring members of {ring.members.length}.
+                      </p>
+                    )}
+                  </div>
+                )}
+
                 <p className="mb-2 mt-4 text-[11px] font-bold uppercase tracking-[0.1em] text-[#7A8391]">
                   What the agent ran
-                </p>
-                <div className="flex flex-wrap gap-1.5">
+                </p>                <div className="flex flex-wrap gap-1.5">
                   {data.steps.map((s) => (
                     <Chip key={s.tool} tone={s.status === "COMPLETED" ? "ok" : "warn"}>
                       <span aria-hidden>{s.status === "COMPLETED" ? "✓" : "!"}</span>
