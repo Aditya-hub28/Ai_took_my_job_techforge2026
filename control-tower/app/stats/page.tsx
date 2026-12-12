@@ -164,6 +164,7 @@ export default function StatsPage() {
                   <ProgressBar label="Flagged for Review" percentage={stats.flaggedForReviewPct}  color="bg-yellow-500" />
                   <ProgressBar label="Police Referrals" percentage={stats.policeReferralsPct}  color="bg-red-500" />
                 </div>
+                {error && <p className="mt-4 text-[13px] text-[#C9A85E]">sample figure</p>}
               </div>
 
               {/* Accuracy KPI Card */}
@@ -173,9 +174,10 @@ export default function StatsPage() {
                   <span className="text-xs font-bold uppercase text-gray-400">Detection Accuracy</span>
                 </div>
                 <div className="text-4xl font-bold">{(stats.detectionAccuracy * 100).toFixed(2)}%</div>
-                <div className="text-[10px] text-gray-600 mt-2 uppercase tracking-tighter">
-                     Target Variance: &lt; {stats.targetVariance} | False Positive Rate: {(stats.falsePositiveRate * 100).toFixed(2)}%
+                <div className="text-[12px] text-gray-500 mt-2">
+                     Target variance below {stats.targetVariance}. False positive rate {(stats.falsePositiveRate * 100).toFixed(2)}%.
                 </div>
+                {error && <p className="mt-2 text-[13px] text-[#C9A85E]">sample figure</p>}
               </div>
             </div>
 
@@ -208,6 +210,11 @@ export default function StatsPage() {
               <h3 className="text-lg font-bold flex items-center gap-2 relative z-10">
                 <Activity className="text-[#CAFF33] w-5 h-5" /> Operational Summary
               </h3>
+              {error && (
+                <p className="-mt-3 text-[13px] leading-snug text-[#C9A85E]">
+                  Every number in this panel is a sample figure, not a measurement.
+                </p>
+              )}
               
               <div className="space-y-6 relative z-10">
                 <MetricRow label="Value Intercepted" value={fmtValueIntercepted(stats.valueInterceptedCrores)} />
