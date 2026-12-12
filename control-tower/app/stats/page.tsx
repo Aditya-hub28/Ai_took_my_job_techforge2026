@@ -89,20 +89,20 @@ export default function StatsPage() {
       <Navbar />
 
       {error && (
-        <div className="bg-[#E9A23B]/10 border-b border-[#E9A23B]/30 px-6 py-2.5 text-xs font-mono text-[#E9C46A]">
+        <div className="bg-[#E9A23B]/10 border-b border-[#E9A23B]/30 px-6 py-2.5 text-[13px] font-mono text-[#E9C46A]">
           <strong>Sample data.</strong> The backend at {apiBaseUrl} did not answer, so every figure on this page is an
           illustrative placeholder, not a production measurement.
         </div>
       )}
 
       {/* Consolidation banner */}
-      <div className="bg-[#CAFF33]/10 border-b border-[#CAFF33]/25 px-6 py-2.5 flex items-center justify-between text-xs font-mono">
+      <div className="bg-[#CAFF33]/10 border-b border-[#CAFF33]/25 px-6 py-2.5 flex items-center justify-between text-[13px] font-mono">
         <span className="text-white/80">
           💡 <strong className="text-[#CAFF33]">Consolidated Metrics:</strong> Live scientific benchmarks and PDF evaluation reports are available in the Dashboard.
         </span>
         <a
           href="/dashboard?tab=metrics"
-          className="px-3 py-1 bg-[#CAFF33] text-black font-bold rounded-lg uppercase tracking-wider text-[10px] hover:bg-[#CAFF33]/90 transition"
+          className="px-3 py-1 bg-[#CAFF33] text-black font-bold rounded-lg uppercase tracking-wider text-[12px] hover:bg-[#CAFF33]/90 transition"
         >
           Open Metrics & Benchmarks →
         </a>
@@ -158,7 +158,7 @@ export default function StatsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
               {/* Action Distribution */}
               <div className="border border-gray-900 p-6 rounded-3xl bg-[#050505]">
-                <h3 className="text-xs font-bold text-gray-400 uppercase mb-4 tracking-widest">Enforcement Distribution</h3>
+                <h3 className="text-[13px] font-bold text-gray-400 uppercase mb-4 tracking-widest">Enforcement Distribution</h3>
                 <div className="space-y-4">
                   <ProgressBar label="Accounts Frozen" percentage={stats.accountsFrozenPct}   color="bg-[#CAFF33]" />
                   <ProgressBar label="Flagged for Review" percentage={stats.flaggedForReviewPct}  color="bg-yellow-500" />
@@ -171,7 +171,7 @@ export default function StatsPage() {
               <div className="border border-gray-900 p-6 rounded-3xl bg-[#050505] flex flex-col justify-center">
                 <div className="flex items-center gap-3 mb-2">
                   <TrendingUp className="text-[#CAFF33] w-4 h-4" />
-                  <span className="text-xs font-bold uppercase text-gray-400">Detection Accuracy</span>
+                  <span className="text-[13px] font-bold uppercase text-gray-400">Detection Accuracy</span>
                 </div>
                 <div className="text-4xl font-bold">{(stats.detectionAccuracy * 100).toFixed(2)}%</div>
                 <div className="text-[12px] text-gray-500 mt-2">
@@ -183,7 +183,7 @@ export default function StatsPage() {
 
             {/* Performance Logs */}
             <div className="border border-gray-900 rounded-3xl overflow-hidden bg-[#0A0A0A]">
-              <div className="p-4 border-b border-gray-900 bg-gray-900/20 text-xs font-bold uppercase tracking-wider flex justify-between">
+              <div className="p-4 border-b border-gray-900 bg-gray-900/20 text-[13px] font-bold uppercase tracking-wider flex justify-between">
                 <span>{error ? "Sample event log" : "Live Scalability Monitor"}</span>
                 <span className="text-[#CAFF33] animate-pulse">Processing 1M+ Clusters</span>
               </div>
@@ -225,7 +225,7 @@ export default function StatsPage() {
               </div>
 
               <div className="mt-4 p-4 bg-[#CAFF33]/10 border border-[#CAFF33]/20 rounded-2xl relative z-10">
-                <p className="text-[11px] text-[#CAFF33] leading-relaxed italic">
+                <p className="text-[13px] text-[#CAFF33] leading-relaxed italic">
                   "KPIs calculated across multi-node clusters demonstrating horizontal scalability for national-level transaction volumes."
                 </p>
               </div>
@@ -234,7 +234,7 @@ export default function StatsPage() {
     href={`${apiBaseUrl}/api/admin/stats/audit/download`}
     download
     className="w-full py-3 bg-[#CAFF33] hover:bg-[#b8e62e] active:scale-[0.99]
-               text-black font-bold rounded-2xl text-xs transition-all uppercase
+               text-black font-bold rounded-2xl text-[13px] transition-all uppercase
                tracking-widest relative z-10 flex items-center justify-center gap-2
                no-underline"
   >
@@ -258,7 +258,7 @@ function LogItem({ time, msg, node, risk }: any) {
     risk === "STABLE" ? "text-[#CAFF33]" : "text-yellow-500";
     
   return (
-    <div className="flex justify-between items-center text-[11px] border-b border-gray-900 pb-2 last:border-0">
+    <div className="flex justify-between items-center text-[13px] border-b border-gray-900 pb-2 last:border-0">
       <div className="flex gap-3">
         <span className="text-gray-700 font-mono">{time}</span>
         <span className="text-gray-300">{msg}</span>
@@ -274,7 +274,7 @@ function LogItem({ time, msg, node, risk }: any) {
 function MetricRow({ label, value }: any) {
   return (
     <div className="flex justify-between items-center border-b border-gray-900 pb-3 last:border-0">
-      <span className="text-xs text-gray-500 uppercase font-bold tracking-tighter">{label}</span>
+      <span className="text-[13px] text-gray-500 uppercase font-bold tracking-tighter">{label}</span>
       <span className="text-lg font-bold text-gray-200">{value}</span>
     </div>
   );
@@ -286,14 +286,14 @@ function StatCard({ icon, label, value, unit, subValue }: any) {
       <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform">
         {icon}
       </div>
-      <div className="flex items-center gap-2 text-gray-500 text-[10px] font-bold uppercase tracking-widest">
+      <div className="flex items-center gap-2 text-gray-500 text-[12px] font-bold uppercase tracking-widest">
         {label}
       </div>
       <div className="flex items-baseline gap-2">
         <span className="text-3xl font-bold">{value}</span>
-        <span className="text-[10px] text-gray-600 font-bold uppercase">{unit}</span>
+        <span className="text-[12px] text-gray-600 font-bold uppercase">{unit}</span>
       </div>
-      <div className="text-[10px] text-[#CAFF33] font-mono">{subValue}</div>
+      <div className="text-[12px] text-[#CAFF33] font-mono">{subValue}</div>
     </div>
   );
 }
@@ -301,7 +301,7 @@ function StatCard({ icon, label, value, unit, subValue }: any) {
 function ProgressBar({ label, percentage, color }: any) {
   return (
     <div className="space-y-1.5">
-      <div className="flex justify-between text-[10px] font-bold uppercase text-gray-500">
+      <div className="flex justify-between text-[12px] font-bold uppercase text-gray-500">
         <span>{label}</span>
         <span>{percentage}%</span>
       </div>
