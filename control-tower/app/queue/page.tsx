@@ -18,6 +18,16 @@ import { inr, type QueueRow } from "../lib/mule";
 
 type Filter = "all" | "block" | "review" | "rings";
 
+/** The public dataset mixes 15 currencies, so a rupee sign there would be a lie. */
+function units(n: number | null): string {
+  if (n == null) return "—";
+  const abs = Math.abs(n);
+  if (abs >= 1e9) return `${(n / 1e9).toFixed(2)}B`;
+  if (abs >= 1e6) return `${(n / 1e6).toFixed(2)}M`;
+  if (abs >= 1e3) return `${(n / 1e3).toFixed(1)}k`;
+  return n.toFixed(0);
+}
+
 export default function QueuePage() {
   const router = useRouter();
   const [rows, setRows] = useState<QueueRow[]>([]);
@@ -28,9 +38,50 @@ export default function QueuePage() {
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
 
+  const publicDataset = useMemo(
+    () => (typeof window === "undefined" ? false : new URLSearchParams(window.location.search).get("d") === "ibm"),
+    [],
+  );
+
   const load = useCallback(() => {
     setLoading(true);
     setFailed(false);
+    if (publicDataset) {
+      fetch("/api/datasets/accounts?limit=200")
+        .then(async (r) => {
+          const d = await r.json();
+          if (!r.ok) throw new Error(d?.error ?? "no rows");
+          const list: QueueRow[] = (d.rows ?? []).map((x: Record<string, string>) => {
+            const pass = Number(x.pass_through);
+            const signals: string[] = [`pass ${Math.round(pass * 100)}%`];
+            if (x.reciprocity === "1") signals.push("two-way flow");
+            if (Number(x.fan_out) >= 10) signals.push(`fan-out ${x.fan_out}`);
+            if (Number(x.burst_share) >= 0.05) signals.push(`${(Number(x.burst_share) * 100).toFixed(0)}% in 1h`);
+            return {
+              account: x.account,
+              risk: Number(x.score),
+              decision: x.decision as QueueRow["decision"],
+              ring: x.ring || null,
+              hops: null,
+              traceable: Number(x.out_amount),
+              signals,
+              age: "—",
+            };
+          });
+          setRows(list);
+          setSource("public");
+          setNote(
+            "Public dataset: IBM AML HI-Small (CDLA-Sharing-1.0). The score is the structural score, not the GNN. Amounts are in the dataset's own mixed currencies.",
+          );
+          setSelected(list[0]?.account ?? null);
+        })
+        .catch(() => {
+          setFailed(true);
+          setSource("public");
+        })
+        .finally(() => setLoading(false));
+      return;
+    }
     fetch("/api/queue")
       .then((r) => r.json())
       .then((d) => {
@@ -45,7 +96,7 @@ export default function QueuePage() {
         setSource("sample");
       })
       .finally(() => setLoading(false));
-  }, []);
+  }, [publicDataset]);
 
   useEffect(load, [load]);
 
@@ -71,8 +122,10 @@ export default function QueuePage() {
   const current = shown.find((r) => r.account === selected) ?? shown[0] ?? null;
 
   const open = useCallback(() => {
-    if (current) router.push(`/case/${encodeURIComponent(current.account)}`);
-  }, [current, router]);
+    if (!current) return;
+    const q = publicDataset ? "?d=ibm" : "";
+    router.push(`/case/${encodeURIComponent(current.account)}${q}`);
+  }, [current, router, publicDataset]);
   const flow = useCallback(() => {
     if (current) router.push(`/flow?account=${encodeURIComponent(current.account)}`);
   }, [current, router]);
@@ -91,7 +144,9 @@ export default function QueuePage() {
         <div>
           <h1 className="text-[22px] font-bold tracking-[-0.01em] text-white">Alert queue</h1>
           <p className="mt-1 max-w-[620px] text-[14px] leading-snug text-[#9AA3B0]">
-            Accounts the model scored as risky, highest risk first. Pick one and open a case to see the evidence.
+            {publicDataset
+              ? "Accounts the structural score ranked highest on the public dataset. Pick one and open a case to see the evidence."
+              : "Accounts the model scored as risky, highest risk first. Pick one and open a case to see the evidence."}
           </p>
         </div>
         <div className="ml-auto flex items-center gap-2">
@@ -127,8 +182,14 @@ export default function QueuePage() {
         <Kpi label="Review" value={String(counts.review)} sub="0.45 to 0.75" tone="#E9B25B" />
         <Kpi
           label="Money at risk"
-          value={counts.moneyKnown ? inr(counts.money) : "—"}
-          sub={counts.moneyKnown ? "traced downstream, still unspent" : "computed when you open a case"}
+          value={counts.moneyKnown ? (publicDataset ? units(counts.money) : inr(counts.money)) : "—"}
+          sub={
+            publicDataset
+              ? "paid out, in the dataset's mixed currencies"
+              : counts.moneyKnown
+                ? "traced downstream, still unspent"
+                : "computed when you open a case"
+          }
         />
       </div>
 
@@ -197,7 +258,7 @@ export default function QueuePage() {
                           {r.signals.length > 1 && <Chip className="whitespace-nowrap">+{r.signals.length - 1} more</Chip>}
                         </span>
                       </td>
-                      <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[14px] text-[#E7EAF0]">{inr(r.traceable)}</td>
+                      <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[14px] text-[#E7EAF0]">{publicDataset ? units(r.traceable) : inr(r.traceable)}</td>
                       <td className="px-3 py-2.5 text-[13px] text-[#8A929E]">{r.age}</td>
                     </tr>
                   );
@@ -247,7 +308,7 @@ export default function QueuePage() {
               </div>
 
               <div className="border-b border-[#1C2027] px-4 py-3">
-                <Row k="Money at risk" v={inr(current.traceable)} />
+                <Row k="Money at risk" v={publicDataset ? units(current.traceable) : inr(current.traceable)} />
                 <Row
                   k={
                     <>

@@ -17,6 +17,16 @@ import { inr, type CaseRecord } from "../../lib/mule";
 
 type Decision = "CONFIRMED" | "CLEARED" | "ESCALATED";
 
+/** The public dataset mixes currencies, so a rupee sign there would be a lie. */
+function units(n: number | null | undefined): string {
+  if (n == null) return "—";
+  const abs = Math.abs(n);
+  if (abs >= 1e9) return `${(n / 1e9).toFixed(2)}B`;
+  if (abs >= 1e6) return `${(n / 1e6).toFixed(2)}M`;
+  if (abs >= 1e3) return `${(n / 1e3).toFixed(1)}k`;
+  return n.toFixed(0);
+}
+
 const SEVERITY_TONE: Record<string, "danger" | "warn" | "info" | "neutral"> = {
   CRITICAL: "danger",
   HIGH: "warn",
@@ -50,6 +60,14 @@ export default function CasePage() {
   const params = useParams<{ account: string }>();
   const router = useRouter();
   const account = decodeURIComponent(String(params?.account ?? ""));
+  const [datasetInfo, setDatasetInfo] = useState<{
+    name: string;
+    licence: string;
+    licenceUrl: string;
+    sourceUrl: string;
+    scoreKind: string;
+    scoreNote: string;
+  } | null>(null);
   const [data, setData] = useState<CaseRecord | null>(null);
   const [source, setSource] = useState<DataSource>("unknown");
   const [note, setNote] = useState<string | null>(null);
@@ -64,16 +82,32 @@ export default function CasePage() {
     let alive = true;
     setData(null);
     setError(null);
-    fetch(`/api/case/${encodeURIComponent(account)}`)
-      .then((r) => r.json())
-      .then((d) => {
+    const wantsPublic = new URLSearchParams(window.location.search).get("d") === "ibm";
+    const url = wantsPublic
+      ? `/api/datasets/case/${encodeURIComponent(account)}`
+      : `/api/case/${encodeURIComponent(account)}`;
+    fetch(url)
+      .then(async (r) => {
+        const d = await r.json();
         if (!alive) return;
-        if (!d.case) throw new Error("No case returned");
+        if (!d.case) throw new Error(d.error ?? "No case returned");
         setData(d.case);
-        setSource(d.source === "live" ? "live" : "sample");
+        if (wantsPublic) {
+          setSource("public");
+          setDatasetInfo(d.dataset ?? null);
+        } else {
+          setSource(d.source === "live" ? "live" : "sample");
+        }
         setNote(d.note ?? null);
       })
-      .catch(() => alive && setError("The investigation service did not answer for this account."));
+      .catch(() =>
+        alive &&
+        setError(
+          wantsPublic
+            ? "This account is not in the prepared public table, or the table has not been built yet."
+            : "The investigation service did not answer for this account.",
+        ),
+      );
     return () => {
       alive = false;
     };
@@ -177,6 +211,19 @@ export default function CasePage() {
             <p className="px-5 py-10 text-[14px] text-[#8A929E]">Running the checks…</p>
           ) : (
             <>
+              {datasetInfo && (
+                <p className="mx-5 mt-3 rounded-lg border border-[#1E3350] bg-[#0C1622] px-4 py-2.5 text-[13px] leading-relaxed text-[#9DC0F0]">
+                  Built from the public dataset <span className="font-semibold text-white">{datasetInfo.name}</span> (
+                  <a href={datasetInfo.licenceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                    {datasetInfo.licence}
+                  </a>
+                  ,{" "}
+                  <a href={datasetInfo.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                    source files
+                  </a>
+                  ). {datasetInfo.scoreNote} The last evidence line is the dataset&apos;s own label.
+                </p>
+              )}
               <div className="mx-5 mt-3 rounded-lg border border-[#3A2226] bg-gradient-to-b from-[#1A1114] to-[#12100F] px-4 py-3">
                 <div className="flex flex-wrap items-center gap-6">
                   <div>
@@ -196,17 +243,17 @@ export default function CasePage() {
                   </div>
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#B08A8C]">
-                      Money traced
+                      {source === "public" ? "Paid out" : "Money traced"}
                       <Help text="How much of the money that passed through this account could still be followed downstream." />
                     </p>
-                    <p className="font-mono text-[22px] text-[#E7EAF0]">{inr(data.summary?.traceableAmount)}</p>
+                    <p className="font-mono text-[22px] text-[#E7EAF0]">{source === "public" ? units(data.summary?.traceableAmount) : inr(data.summary?.traceableAmount)}</p>
                   </div>
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#B08A8C]">
-                      Still recoverable
+                      {source === "public" ? "Kept in the account" : "Still recoverable"}
                       <Help text="Money sitting in downstream accounts that a freeze could still stop." />
                     </p>
-                    <p className="font-mono text-[22px] text-[#6FD3A2]">{inr(data.summary?.potentiallyProtectedAmount)}</p>
+                    <p className="font-mono text-[22px] text-[#6FD3A2]">{source === "public" ? units(data.summary?.potentiallyProtectedAmount) : inr(data.summary?.potentiallyProtectedAmount)}</p>
                   </div>
                 </div>
               </div>
@@ -231,7 +278,11 @@ export default function CasePage() {
                         <Chip tone="info">{ev.sourceTool}</Chip>
                         <Chip tone={SEVERITY_TONE[ev.severity] ?? "neutral"}>{ev.severity.toLowerCase()}</Chip>
                         <span className="font-mono text-[12px] text-[#6B7381]">{ev.timestamp}</span>
-                        {ev.amount != null && <span className="font-mono text-[13px] text-[#9AA3B0]">{inr(ev.amount)}</span>}
+                        {ev.amount != null && (
+                          <span className="font-mono text-[13px] text-[#9AA3B0]">
+                            {source === "public" ? units(ev.amount) : inr(ev.amount)}
+                          </span>
+                        )}
                       </div>
                       <p className="text-[14px] leading-[1.5] text-[#D7DCE4]">{ev.description}</p>
                     </div>

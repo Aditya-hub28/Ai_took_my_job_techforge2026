@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 
 export type ConsoleNav = "queue" | "network" | "flow" | "models" | "audit" | "demo" | "datasets" | "mulehunter";
-export type DataSource = "live" | "sample" | "unknown";
+export type DataSource = "live" | "sample" | "public" | "unknown";
 
 const NAV: { id: ConsoleNav; label: string; href: string; icon: React.ElementType }[] = [
   { id: "queue", label: "Queue", href: "/queue", icon: ListOrdered },
@@ -43,6 +43,14 @@ export function SourceBadge({ source }: { source: DataSource }) {
     return (
       <span className="inline-flex items-center gap-1.5 rounded border border-[#4A3F22] bg-[#1A160D] px-2 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#E9C46A]">
         Sample data
+      </span>
+    );
+  }
+  if (source === "public") {
+    return (
+      <span className="inline-flex items-center gap-1.5 rounded border border-[#1E3350] bg-[#0C1622] px-2 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#8FB7F5]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#5B9BF3]" />
+        Public dataset
       </span>
     );
   }

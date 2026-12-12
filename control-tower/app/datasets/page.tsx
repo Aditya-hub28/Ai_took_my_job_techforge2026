@@ -332,7 +332,7 @@ export default function DatasetsPage() {
               </div>
 
               <section className="rounded-lg border border-[#1C2027] bg-[#0D0F13]">
-                <div className="flex items-center justify-between px-4 py-3">
+                <div className="flex items-center justify-between gap-4 px-4 py-3">
                   <div>
                     <h2 className="text-[15px] font-semibold text-white">Highest scoring accounts on this dataset</h2>
                     <p className="mt-0.5 text-[13px] text-[#8A929E]">
@@ -345,6 +345,11 @@ export default function DatasetsPage() {
                       labelled laundering. That gap is the honest result, not a rendering bug.
                     </p>
                   </div>
+                </div>
+                <div className="px-4 pb-3">
+                  <Link href="/queue?d=ibm" className="text-[13px] text-[#8FB7F5] underline decoration-[#2A3B57] underline-offset-2 hover:text-white">
+                    Open these accounts as an alert queue →
+                  </Link>
                 </div>
                 {rowsError ? (
                   <p className="border-t border-[#1C2027] px-4 py-4 text-[14px] text-[#C9A85E]">{rowsError}</p>
