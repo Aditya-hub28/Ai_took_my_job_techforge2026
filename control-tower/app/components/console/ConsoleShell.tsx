@@ -12,15 +12,17 @@ import {
   ScrollText,
   PlayCircle,
   Search,
+  Database,
 } from "lucide-react";
 
-export type ConsoleNav = "queue" | "network" | "flow" | "models" | "audit" | "demo";
+export type ConsoleNav = "queue" | "network" | "flow" | "models" | "audit" | "demo" | "datasets";
 export type DataSource = "live" | "sample" | "unknown";
 
 const NAV: { id: ConsoleNav; label: string; href: string; icon: React.ElementType }[] = [
   { id: "queue", label: "Queue", href: "/queue", icon: ListOrdered },
   { id: "network", label: "Network", href: "/network", icon: Share2 },
   { id: "flow", label: "Money flow", href: "/flow", icon: GitBranch },
+  { id: "datasets", label: "Datasets", href: "/datasets", icon: Database },
   { id: "models", label: "Models", href: "/dashboard?tab=gnn", icon: Cpu },
   { id: "audit", label: "Audit log", href: "/dashboard?tab=blockchain", icon: ScrollText },
   { id: "demo", label: "Payment demo", href: "/demo", icon: PlayCircle },
@@ -92,7 +94,9 @@ export default function ConsoleShell({
         </div>
 
         <div className="ml-auto flex items-center gap-2.5">
-          <SourceBadge source={source} />
+          <Link href="/datasets" title="Which dataset this screen is reading, and where it comes from">
+            <SourceBadge source={source} />
+          </Link>
           <ShortcutHelp inline />
           <span className="rounded-full border border-[#262B34] bg-[#1B2029] px-2.5 py-1 text-[10px] font-semibold text-[#9AA3B0]">
             Analyst console
