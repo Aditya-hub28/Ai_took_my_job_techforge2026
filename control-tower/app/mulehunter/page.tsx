@@ -260,6 +260,103 @@ export default function MuleHunterPage() {
                 </section>
               </div>
 
+
+              <section className="rounded-lg border border-[#1C2027] bg-[#0D0F13] p-4">
+                <h2 className="flex items-center text-[15px] font-semibold text-white">
+                  The rules around the score
+                  <Help text="A model on its own is not a control. These are the fixed rules that run before and after it, read from this repository's own code." />
+                </h2>
+                <p className="mt-1 max-w-[900px] text-[13px] leading-relaxed text-[#8A929E]">
+                  These are this repository&apos;s rules, taken from the code paths named in each row. RBIH&apos;s own rule
+                  list is not public, so none of it is borrowed from there.
+                </p>
+                <div className="mt-3 grid gap-3 lg:grid-cols-2">
+                  {[
+                    {
+                      group: "Before the score",
+                      items: [
+                        {
+                          name: "Numeric account ids only",
+                          what: "A transfer is rejected with a named error if either account id is not a numeric node id.",
+                          when: "On every submitted transfer, before anything is saved.",
+                          reads: "The transfer request.",
+                          src: "backend/.../TransactionService.java",
+                        },
+                        {
+                          name: "Request validation first",
+                          what: "Validation runs to completion before the transfer is persisted, so a bad request never reaches the model.",
+                          when: "First step of the pipeline.",
+                          reads: "Amount, currency and account fields.",
+                          src: "backend/.../TransactionValidationService",
+                        },
+                        {
+                          name: "Identity collected before scoring",
+                          what: "Device, JA3 fingerprint and IP are recorded and scored on their own signal before the model sees the transfer.",
+                          when: "Right after the transfer is persisted.",
+                          reads: "Request headers and the device id.",
+                          src: "backend/.../IdentityCollectorService",
+                        },
+                        {
+                          name: "Features from the account's own history",
+                          what: "Velocity, burst and graph neighbourhood features are computed from that account's past activity, not from the single transfer.",
+                          when: "Before the model runs, in parallel.",
+                          reads: "Transaction history and graph neighbours.",
+                          src: "backend/.../BehaviorFeatureService, GraphFeatureService",
+                        },
+                      ],
+                    },
+                    {
+                      group: "After the score",
+                      items: [
+                        {
+                          name: "Decision policy",
+                          what: "0.75 and above blocks, 0.45 to 0.75 goes to review, below 0.45 approves.",
+                          when: "On the fused score.",
+                          reads: "GNN, EIF, behaviour, velocity, burst and JA3 components.",
+                          src: "backend/.../RiskPipelineService.java",
+                        },
+                        {
+                          name: "Suspicion flag",
+                          what: "A transfer at 0.45 or above is marked suspected fraud, so review work is queued even when it is not blocked.",
+                          when: "When the decision is written.",
+                          reads: "The final fused score.",
+                          src: "backend/.../TransactionService.java",
+                        },
+                        {
+                          name: "Severity for the queue",
+                          what: "0.75 and above is HIGH severity, anything below is MEDIUM, so the queue sorts without reading the score.",
+                          when: "When events are written for the stats and queue views.",
+                          reads: "The final fused score.",
+                          src: "backend/.../StatsService.java",
+                        },
+                        {
+                          name: "Everything is written down",
+                          what: "The decision, the score and every component score are stored, which is what the case file and the audit trail read back.",
+                          when: "At the end of every scored transfer.",
+                          reads: "The whole pipeline result.",
+                          src: "backend/.../TransactionService.java",
+                        },
+                      ],
+                    },
+                  ].map((g) => (
+                    <div key={g.group} className="rounded border border-[#1C2027] bg-[#0A0C0F] p-3">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8A929E]">{g.group}</p>
+                      <ul className="mt-2 space-y-2.5">
+                        {g.items.map((r) => (
+                          <li key={r.name}>
+                            <p className="text-[14px] font-semibold text-white">{r.name}</p>
+                            <p className="mt-0.5 text-[13px] leading-relaxed text-[#C6CCD6]">{r.what}</p>
+                            <p className="mt-0.5 text-[12px] leading-snug text-[#8A929E]">
+                              When: {r.when} Reads: {r.reads}
+                            </p>
+                            <p className="mt-0.5 font-mono text-[11px] text-[#5F6A78]">{r.src}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </section>
               <section className="rounded-lg border border-[#1C2027] bg-[#0D0F13] p-4">
                 <h2 className="text-[15px] font-semibold text-white">What we add beyond it</h2>
                 <p className="mt-1 text-[13px] text-[#8A929E]">
