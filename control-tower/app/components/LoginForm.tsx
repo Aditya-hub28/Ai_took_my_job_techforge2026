@@ -78,6 +78,8 @@ const LoginForm = () => {
           <input 
             type="email" 
             placeholder="Email Address" 
+            aria-label="Email address"
+            autoComplete="username"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -86,6 +88,8 @@ const LoginForm = () => {
           <input 
             type="password" 
             placeholder="Password" 
+            aria-label="Password"
+            autoComplete="current-password"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
