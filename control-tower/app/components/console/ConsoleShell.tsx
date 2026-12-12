@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ShortcutHelp } from "./ui";
 import {
   ListOrdered,
   Share2,
@@ -92,6 +93,7 @@ export default function ConsoleShell({
 
         <div className="ml-auto flex items-center gap-2.5">
           <SourceBadge source={source} />
+          <ShortcutHelp inline />
           <span className="rounded-full border border-[#262B34] bg-[#1B2029] px-2.5 py-1 text-[10px] font-semibold text-[#9AA3B0]">
             Analyst console
           </span>

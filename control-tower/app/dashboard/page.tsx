@@ -1504,15 +1504,25 @@ function BlockchainSection() {
         }))
       : MOCK_LOGS;
 
+  // When the stats endpoint is unreachable the audit log below is MOCK_LOGS,
+  // so the tiles must not claim LIVE status or measured immutability.
+  const usingSample = !(stats?.liveEvents?.length > 0);
+
   return (
     <div>
       <PageHeading eyebrow="Immutable Audit Trail" title="Blockchain" accent="Ledger"
         description="SHA256 leaf hashes, Merkle tree batching, async Step 14. Every fraud decision is committed on-chain. No PII stored." />
+      {usingSample && (
+        <div className="mb-5 rounded-xl border border-[#E9A23B]/30 bg-[#E9A23B]/[0.06] px-4 py-2.5 text-[11px] text-[#E9C46A]">
+          <strong>Sample rows.</strong> The stats endpoint did not answer, so this audit log is illustrative. Hashes are
+          derived from block index and account id, so they stay stable, but no chain produced them.
+        </div>
+      )}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
-        <StatCard label="Status"       value="LIVE"      sub="50 events / 5s batching"    accent="#CAFF33" />
+        <StatCard label="Status"       value={usingSample ? "SAMPLE" : "LIVE"} sub={usingSample ? "no backend, illustrative" : "50 events / 5s batching"} accent={usingSample ? "#E9A23B" : "#CAFF33"} />
         <StatCard label="Merkle Depth" value="6"         sub="SHA256 leaf hash"            accent="#a855f7" />
         <StatCard label="Latest Block" value={`#${liveEvents[0]?.block ?? 19823441}`} sub="Last committed batch" accent="#3b82f6" />
-        <StatCard label="Immutability" value="100%"      sub="No PII on-chain"             accent="#facc15" />
+        <StatCard label="Immutability" value={usingSample ? "—" : "100%"} sub={usingSample ? "not measured" : "No PII on-chain"} accent="#facc15" />
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <Card className="overflow-hidden">
@@ -2192,6 +2202,10 @@ export default function FraudDashboard() {
             <p className="text-[9px] text-white/60 font-mono">Fraud Intelligence</p>
           </div>
         </div>
+        <span className={`mt-2 inline-flex items-center gap-1.5 rounded border px-2 py-1 text-[8.5px] font-bold uppercase tracking-[0.12em] ${stats ? "border-[#1D3A2C] bg-[#0D1913] text-[#6FD3A2]" : "border-[#4A3F22] bg-[#1A160D] text-[#E9C46A]"}`}>
+          <span className={`h-1.5 w-1.5 rounded-full ${stats ? "bg-[#3FBF7F]" : "bg-[#E9A23B]"}`} />
+          {stats ? "Live stats" : "Sample data"}
+        </span>
       </div>
 
       <nav className="flex-1 space-y-1">
@@ -2211,12 +2225,7 @@ export default function FraudDashboard() {
         <RailLink href="/demo" label="Payment demo" icon={PlayCircle} onClick={() => setSidebarOpen(false)} />
       </nav>
 
-      <div className="mt-4 px-3">
-        <span className={`inline-flex items-center gap-1.5 rounded border px-2 py-1 text-[8.5px] font-bold uppercase tracking-[0.12em] ${stats ? "border-[#1D3A2C] bg-[#0D1913] text-[#6FD3A2]" : "border-[#4A3F22] bg-[#1A160D] text-[#E9C46A]"}`}>
-          <span className={`h-1.5 w-1.5 rounded-full ${stats ? "bg-[#3FBF7F]" : "bg-[#E9A23B]"}`} />
-          {stats ? "Live stats" : "Sample data"}
-        </span>
-      </div>
+
 
       
      

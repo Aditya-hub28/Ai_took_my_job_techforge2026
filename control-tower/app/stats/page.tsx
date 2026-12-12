@@ -139,7 +139,7 @@ export default function StatsPage() {
             label="System Scalability" 
             value={Number(stats.systemScalabilityTxDay).toLocaleString()} 
             unit="TX/Day" 
-            subValue={`Peak: ${Number(stats.maxScalabilityMDay).toLocaleString()}`} 
+            subValue={error ? "sample figure" : `Peak: ${(Number(stats.maxScalabilityMDay) / 1_000_000).toLocaleString()}M/day`} 
           />
         </div>
 
@@ -182,7 +182,7 @@ export default function StatsPage() {
             {/* Performance Logs */}
             <div className="border border-gray-900 rounded-3xl overflow-hidden bg-[#0A0A0A]">
               <div className="p-4 border-b border-gray-900 bg-gray-900/20 text-xs font-bold uppercase tracking-wider flex justify-between">
-                <span>Live Scalability Monitor</span>
+                <span>{error ? "Sample event log" : "Live Scalability Monitor"}</span>
                 <span className="text-[#CAFF33] animate-pulse">Processing 1M+ Clusters</span>
               </div>
               <div className="p-4 space-y-3">
@@ -214,7 +214,7 @@ export default function StatsPage() {
                 <MetricRow label="Avg Detection Latency" value={`${stats.avgDetectionLatencyMs ?? 38} ms`} />
                 <MetricRow label="False Positive Rate" value={`${(stats.falsePositiveRate * 100).toFixed(2)}%`} />
                 <MetricRow label="Millions of Transactions" value={fmtMillionsTx(stats.millionsOfTransactions)} />
-                <MetricRow label="Max Scalability" value={`${Number(stats.maxScalabilityMDay).toLocaleString()}M/Day`}  />
+                <MetricRow label="Max Scalability" value={`${(Number(stats.maxScalabilityMDay) / 1_000_000).toLocaleString()}M tx/day`}  />
               </div>
 
               <div className="mt-4 p-4 bg-[#CAFF33]/10 border border-[#CAFF33]/20 rounded-2xl relative z-10">

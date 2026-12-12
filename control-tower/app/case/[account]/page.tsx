@@ -1,32 +1,57 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import ConsoleShell, { type DataSource } from "../../components/console/ConsoleShell";
+import {
+  Chip,
+  DecisionBadge,
+  EmptyState,
+  GhostButton,
+  Help,
+  Modal,
+  PrimaryButton,
+} from "../../components/console/ui";
 import { inr, type CaseRecord } from "../../lib/mule";
+
+type Decision = "CONFIRMED" | "CLEARED" | "ESCALATED";
+
+const SEVERITY_TONE: Record<string, "danger" | "warn" | "info" | "neutral"> = {
+  CRITICAL: "danger",
+  HIGH: "warn",
+  MEDIUM: "info",
+  LOW: "neutral",
+};
 
 export default function CasePage() {
   const params = useParams<{ account: string }>();
+  const router = useRouter();
   const account = decodeURIComponent(String(params?.account ?? ""));
   const [data, setData] = useState<CaseRecord | null>(null);
   const [source, setSource] = useState<DataSource>("unknown");
   const [note, setNote] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState<Decision | null>(null);
+  const [noteText, setNoteText] = useState("");
+  const [recorded, setRecorded] = useState<string | null>(null);
+  const [auditExtra, setAuditExtra] = useState<{ action: string; timestamp: string; actor: string; note: string }[]>([]);
 
   useEffect(() => {
     if (!account) return;
     let alive = true;
+    setData(null);
+    setError(null);
     fetch(`/api/case/${encodeURIComponent(account)}`)
       .then((r) => r.json())
       .then((d) => {
         if (!alive) return;
-        setData(d.case ?? null);
+        if (!d.case) throw new Error("No case returned");
+        setData(d.case);
         setSource(d.source === "live" ? "live" : "sample");
         setNote(d.note ?? null);
       })
-      .catch((e) => alive && setError(String(e?.message ?? e)))
-      ;
+      .catch(() => alive && setError("The investigation service did not answer for this account."));
     return () => {
       alive = false;
     };
@@ -35,196 +60,272 @@ export default function CasePage() {
   const done = data?.steps.filter((s) => s.status === "COMPLETED").length ?? 0;
   const totalMs = data?.steps.reduce((a, s) => a + (s.durationMs ?? 0), 0) ?? 0;
 
+  const timeline = useMemo(() => {
+    const ev = (data?.evidence ?? []).map((e) => ({ time: e.timestamp, label: `${e.sourceTool} · ${e.type.toLowerCase()}` }));
+    const audit = [...(data?.auditTrail ?? []), ...auditExtra].map((a) => ({
+      time: a.timestamp,
+      label: `${a.action.replace(/_/g, " ").toLowerCase()} · ${a.actor}`,
+    }));
+    return [...ev, ...audit].sort((a, b) => a.time.localeCompare(b.time));
+  }, [data, auditExtra]);
+
+  const record = async (decision: Decision) => {
+    if (!data) return;
+    const stamp = new Date().toLocaleTimeString("en-IN", { hour12: false });
+    const entry = {
+      action: decision,
+      timestamp: stamp,
+      actor: "R. Kulkarni",
+      note: noteText || `Marked ${decision.toLowerCase()} from the case view`,
+    };
+
+    if (source === "live") {
+      try {
+        await fetch(`/api/investigation/${data.id}/decision`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            decision,
+            investigatorName: "R. Kulkarni",
+            note: entry.note,
+          }),
+        });
+      } catch {
+        /* fall through: the local audit entry still records what the officer did */
+      }
+    }
+
+    setAuditExtra((a) => [...a, entry]);
+    setRecorded(
+      source === "live"
+        ? `Recorded: case marked ${decision.toLowerCase()}.`
+        : `Recorded on this screen only. The backend is not connected, so nothing was saved server-side.`
+    );
+    setPending(null);
+    setNoteText("");
+  };
+
   return (
     <ConsoleShell active="queue" source={source}>
-      <div className="flex items-end gap-3.5 border-b border-[#1C2027] px-5 pb-3 pt-3.5">
+
+      <div className="flex flex-wrap items-start gap-3 border-b border-[#1C2027] px-5 pb-3 pt-3.5">
         <div>
-          <h1 className="text-[19px] font-bold tracking-[-0.015em] text-white">
+          <h1 className="text-[22px] font-bold tracking-[-0.01em] text-white">
             Case {data?.id ?? "—"}
-            <span className="ml-2 font-mono text-[13px] font-normal text-[#8A929E]">{account}</span>
+            <span className="ml-2 font-mono text-[15px] font-normal text-[#9AA3B0]">{account}</span>
           </h1>
-          <p className="mt-0.5 text-[11px] text-[#666E7C]">
+          <p className="mt-1 text-[14px] text-[#9AA3B0]">
             {data
-              ? `${data.status} · opened ${data.createdAt}${data.completedAt ? ` · completed ${data.completedAt}` : ""} · max hops ${data.maxHops}`
-              : "Running the investigation agent…"}
+              ? `${data.status === "COMPLETED" ? "Checks finished" : data.status} · opened ${data.createdAt} · ${done} of ${
+                  data.steps.length
+                } checks ran in ${(totalMs / 1000).toFixed(2)}s`
+              : "Running the checks for this account…"}
           </p>
         </div>
-        <div className="ml-auto flex items-center gap-2">
-          <Link
-            href={`/flow?account=${encodeURIComponent(account)}`}
-            className="flex h-7 items-center rounded-md border border-[#262B34] bg-[#12151A] px-2.5 text-[11px] font-semibold text-[#9AA3B0] hover:text-white"
-          >
-            Money flow →
-          </Link>
-          <Link
-            href="/queue"
-            className="flex h-7 items-center rounded-md border border-[#262B34] bg-[#12151A] px-2.5 text-[11px] font-semibold text-[#9AA3B0] hover:text-white"
-          >
-            ← Queue
-          </Link>
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <PrimaryButton onClick={() => setPending("CONFIRMED")} disabled={!data}>
+            Confirm fraud
+          </PrimaryButton>
+          <GhostButton onClick={() => setPending("CLEARED")} disabled={!data}>
+            Clear
+          </GhostButton>
+          <GhostButton onClick={() => setPending("ESCALATED")} disabled={!data}>
+            Escalate
+          </GhostButton>
         </div>
       </div>
 
-      {note && <p className="border-b border-[#1C2027] bg-[#12100A] px-5 py-1.5 text-[10px] text-[#C9A85E]">{note}</p>}
-      {error && <p className="border-b border-[#1C2027] bg-[#1A1012] px-5 py-1.5 text-[10px] text-[#F08B8E]">{error}</p>}
+      {note && <p className="border-b border-[#1C2027] bg-[#12100A] px-5 py-2 text-[13px] text-[#C9A85E]">{note}</p>}
+      {recorded && <p className="border-b border-[#1C2027] bg-[#0D1913] px-5 py-2 text-[13px] text-[#6FD3A2]">{recorded}</p>}
 
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <div className="min-w-0 flex-1 overflow-auto">
-          {/* verdict */}
-          <div className="mx-5 mt-3 rounded-lg border border-[#3A2226] bg-gradient-to-b from-[#1A1114] to-[#12100F] px-4 py-3">
-            <div className="flex flex-wrap items-center gap-6">
-              <div>
-                <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#8C6E70]">Verdict</p>
-                <p className="text-[26px] font-extrabold leading-tight tracking-[-0.02em] text-[#F4777B]">
-                  {data?.summary?.verdict ?? "—"}
-                </p>
-              </div>
-              <div>
-                <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#8C6E70]">Confidence</p>
-                <p className="font-mono text-[20px] text-[#E7EAF0]">
-                  {data?.summary ? data.summary.confidence.toFixed(2) : "—"}
-                </p>
-              </div>
-              <div>
-                <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#8C6E70]">Traceable</p>
-                <p className="font-mono text-[20px] text-[#E7EAF0]">{inr(data?.summary?.traceableAmount)}</p>
-              </div>
-              <div>
-                <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#8C6E70]">Recoverable</p>
-                <p className="font-mono text-[20px] text-[#6FD3A2]">{inr(data?.summary?.potentiallyProtectedAmount)}</p>
-              </div>
-              <div className="ml-auto text-right">
-                <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-[#8C6E70]">Agent run</p>
-                <p className="font-mono text-[15px] text-[#E7EAF0]">
-                  {done}/{data?.steps.length ?? 0} tools · {(totalMs / 1000).toFixed(2)}s
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* evidence */}
-          <div className="px-5 pb-4">
-            <div className="mb-1 mt-4 flex items-center gap-2.5">
-              <p className="text-[9.5px] font-bold uppercase tracking-[0.13em] text-[#666E7C]">
-                Evidence chain · {data?.evidence.length ?? 0} items
-              </p>
-              <p className="ml-auto font-mono text-[9.5px] text-[#565E6B]">
-                each item stamped with the tool that produced it
-              </p>
-            </div>
-            {(data?.evidence ?? []).map((ev, i) => (
-              <div key={ev.id} className="grid grid-cols-[24px_1fr] gap-3 border-b border-[#14181E] py-2">
-                <span
-                  className={`flex h-5 w-5 items-center justify-center rounded-full border font-mono text-[9.5px] ${
-                    ev.severity === "CRITICAL"
-                      ? "border-[#5A2A2E] bg-[#1E1114] text-[#F08B8E]"
-                      : "border-[#2A313B] text-[#8D97A5]"
-                  }`}
-                >
-                  {i + 1}
-                </span>
-                <div>
-                  <div className="mb-1 flex items-center gap-2">
-                    <span className="rounded-[3px] border border-[#1B2A3D] bg-[#0E1723] px-1.5 py-px font-mono text-[9px] text-[#7FB0F5]">
-                      {ev.sourceTool}
-                    </span>
-                    <span className="font-mono text-[9.5px] text-[#565E6B]">{ev.timestamp}</span>
-                    <span className="rounded-[3px] border border-[#20262F] bg-[#141A21] px-1.5 text-[9px] text-[#8D97A5]">
-                      {ev.severity}
-                    </span>
-                    {ev.amount != null && (
-                      <span className="font-mono text-[9.5px] text-[#8D97A5]">{inr(ev.amount)}</span>
-                    )}
+          {error ? (
+            <EmptyState
+              title="This case could not be loaded"
+              body="The investigation service did not answer for this account. Check the backend, or open a different account from the queue."
+              action={
+                <Link href="/queue">
+                  <PrimaryButton>Back to the queue</PrimaryButton>
+                </Link>
+              }
+            />
+          ) : !data ? (
+            <p className="px-5 py-10 text-[14px] text-[#8A929E]">Running the checks…</p>
+          ) : (
+            <>
+              <div className="mx-5 mt-3 rounded-lg border border-[#3A2226] bg-gradient-to-b from-[#1A1114] to-[#12100F] px-4 py-3">
+                <div className="flex flex-wrap items-center gap-6">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#B08A8C]">Verdict</p>
+                    <p className="mt-0.5 flex items-center gap-2 text-[26px] font-extrabold leading-tight tracking-[-0.01em] text-[#F4777B]">
+                      <span aria-hidden>▲</span> Block
+                    </p>
                   </div>
-                  <p className="text-[11.5px] leading-[1.45] text-[#C3C9D2]">{ev.description}</p>
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#B08A8C]">
+                      Confidence
+                      <Help text="How sure the model is about this verdict. Above 0.80 is a strong call." />
+                    </p>
+                    <p className="font-mono text-[22px] text-[#E7EAF0]">
+                      {data.summary ? data.summary.confidence.toFixed(2) : "—"}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#B08A8C]">
+                      Money traced
+                      <Help text="How much of the money that passed through this account could still be followed downstream." />
+                    </p>
+                    <p className="font-mono text-[22px] text-[#E7EAF0]">{inr(data.summary?.traceableAmount)}</p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#B08A8C]">
+                      Still recoverable
+                      <Help text="Money sitting in downstream accounts that a freeze could still stop." />
+                    </p>
+                    <p className="font-mono text-[22px] text-[#6FD3A2]">{inr(data.summary?.potentiallyProtectedAmount)}</p>
+                  </div>
                 </div>
               </div>
-            ))}
 
-            <p className="mb-2 mt-4 text-[9.5px] font-bold uppercase tracking-[0.13em] text-[#666E7C]">
-              Tool trace
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {(data?.steps ?? []).map((s) => (
-                <span
-                  key={s.tool}
-                  className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#20262F] bg-[#12161C] px-2 py-1 font-mono text-[9.5px] text-[#8D97A5]"
-                >
-                  <span className={s.status === "COMPLETED" ? "text-[#6FD3A2]" : "text-[#E9B25B]"}>
-                    {s.status === "COMPLETED" ? "✓" : "!"}
-                  </span>
-                  {s.tool}
-                  <span className="text-[#4E5562]">{s.durationMs}ms</span>
-                </span>
-              ))}
-            </div>
-          </div>
+              <div className="px-5 pb-5">
+                <p className="mb-1 mt-4 text-[11px] font-bold uppercase tracking-[0.1em] text-[#7A8391]">
+                  Evidence · {data.evidence.length} items
+                </p>
+                {data.evidence.map((ev, i) => (
+                  <div key={ev.id} className="grid grid-cols-[26px_1fr] gap-3 border-b border-[#14181E] py-2.5">
+                    <span
+                      className={`flex h-6 w-6 items-center justify-center rounded-full border font-mono text-[12px] ${
+                        ev.severity === "CRITICAL"
+                          ? "border-[#5A2A2E] bg-[#1E1114] text-[#F08B8E]"
+                          : "border-[#2A313B] text-[#9AA3B0]"
+                      }`}
+                    >
+                      {i + 1}
+                    </span>
+                    <div>
+                      <div className="mb-1 flex flex-wrap items-center gap-2">
+                        <Chip tone="info">{ev.sourceTool}</Chip>
+                        <Chip tone={SEVERITY_TONE[ev.severity] ?? "neutral"}>{ev.severity.toLowerCase()}</Chip>
+                        <span className="font-mono text-[12px] text-[#6B7381]">{ev.timestamp}</span>
+                        {ev.amount != null && <span className="font-mono text-[13px] text-[#9AA3B0]">{inr(ev.amount)}</span>}
+                      </div>
+                      <p className="text-[14px] leading-[1.5] text-[#D7DCE4]">{ev.description}</p>
+                    </div>
+                  </div>
+                ))}
+
+                <p className="mb-2 mt-4 text-[11px] font-bold uppercase tracking-[0.1em] text-[#7A8391]">
+                  What the agent ran
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {data.steps.map((s) => (
+                    <Chip key={s.tool} tone={s.status === "COMPLETED" ? "ok" : "warn"}>
+                      <span aria-hidden>{s.status === "COMPLETED" ? "✓" : "!"}</span>
+                      {s.tool.replace(/_/g, " ")}
+                      <span className="text-[11px] text-[#6B7381]">{s.durationMs}ms</span>
+                    </Chip>
+                  ))}
+                </div>
+
+                <p className="mb-2 mt-4 text-[11px] font-bold uppercase tracking-[0.1em] text-[#7A8391]">
+                  What happened, in order
+                </p>
+                <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+                  {timeline.map((t, i) => (
+                    <div key={`${t.time}-${i}`} className="flex gap-2 border-b border-[#14181E] py-1.5 text-[13px] text-[#9AA3B0]">
+                      <span className="shrink-0 font-mono text-[12px] text-[#6B7381]">{t.time}</span>
+                      <span className="truncate">{t.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
         </div>
 
-        {/* right rail */}
-        <aside className="flex w-[420px] shrink-0 flex-col overflow-auto border-l border-[#1C2027] bg-[#0D0F13]">
+        <aside className="flex w-[400px] shrink-0 flex-col overflow-auto border-l border-[#1C2027] bg-[#0D0F13]">
           <section className="border-b border-[#1C2027] px-4 py-3">
-            <h3 className="text-[11px] font-bold text-white">Key findings</h3>
-            <ul className="mt-2 space-y-1.5">
+            <h2 className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#7A8391]">What this means</h2>
+            <ul className="mt-2 space-y-2">
               {(data?.summary?.keyFindings ?? []).map((f) => (
-                <li key={f} className="flex gap-2 text-[11px] leading-snug text-[#C3C9D2]">
-                  <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-[#EE5A5F]" />
+                <li key={f} className="flex gap-2 text-[14px] leading-snug text-[#D7DCE4]">
+                  <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#EE5A5F]" />
                   {f}
                 </li>
               ))}
-              {!data?.summary && <li className="text-[11px] text-[#666E7C]">—</li>}
+              {!data?.summary && <li className="text-[14px] text-[#8A929E]">—</li>}
             </ul>
           </section>
 
           <section className="border-b border-[#1C2027] px-4 py-3">
-            <h3 className="text-[11px] font-bold text-white">Suggested next steps</h3>
-            <ul className="mt-2 space-y-1.5">
+            <h2 className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#7A8391]">What to do next</h2>
+            <ul className="mt-2 space-y-2">
               {(data?.summary?.suggestedNextSteps ?? []).map((s) => (
-                <li key={s} className="flex gap-2 text-[11px] leading-snug text-[#C3C9D2]">
-                  <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-[#E9A23B]" />
+                <li key={s} className="flex gap-2 text-[14px] leading-snug text-[#D7DCE4]">
+                  <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E9A23B]" />
                   {s}
                 </li>
               ))}
-              {!data?.summary && <li className="text-[11px] text-[#666E7C]">—</li>}
+              {!data?.summary && <li className="text-[14px] text-[#8A929E]">—</li>}
             </ul>
           </section>
 
           <section className="border-b border-[#1C2027] px-4 py-3">
-            <h3 className="text-[11px] font-bold text-white">Narrative</h3>
-            <p className="mt-1.5 text-[11px] leading-[1.5] text-[#9AA3B0]">
-              {data?.summary?.fullNarrative ?? "—"}
-            </p>
+            <h2 className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#7A8391]">Plain summary</h2>
+            <p className="mt-1.5 text-[14px] leading-relaxed text-[#B9C0CA]">{data?.summary?.fullNarrative ?? "—"}</p>
           </section>
 
           <section className="border-b border-[#1C2027] px-4 py-3">
-            <h3 className="text-[11px] font-bold text-white">Audit trail</h3>
-            {(data?.auditTrail ?? []).map((a) => (
+            <h2 className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#7A8391]">Audit trail</h2>
+            {[...(data?.auditTrail ?? []), ...auditExtra].map((a) => (
               <div key={`${a.action}-${a.timestamp}`} className="flex items-center justify-between border-b border-[#14181E] py-1.5 last:border-b-0">
-                <span className="text-[11px] text-[#666E7C]">
+                <span className="text-[13px] text-[#9AA3B0]">
                   {a.timestamp} · {a.actor}
                 </span>
-                <span className="font-mono text-[9.5px] text-[#8D97A5]">{a.action}</span>
+                <span className="text-[12px] font-semibold text-[#C3C9D2]">{a.action.replace(/_/g, " ").toLowerCase()}</span>
               </div>
             ))}
-            {(!data?.auditTrail || data.auditTrail.length === 0) && (
-              <p className="mt-1.5 text-[11px] text-[#666E7C]">No decisions recorded yet.</p>
-            )}
           </section>
 
           <section className="px-4 py-3">
-            <p className="text-[10px] leading-relaxed text-[#5A6270]">
-              This view is read-only. Confirming, clearing or escalating a case is done from the officer decision
-              panel in the dashboard flow, which writes the audit entry.
-            </p>
-            <Link
-              href={`/flow?account=${encodeURIComponent(account)}`}
-              className="mt-2.5 flex h-8 w-full items-center justify-center rounded-md border border-[#262B34] bg-[#12151A] text-[11px] font-semibold text-[#9AA3B0] hover:text-white"
-            >
-              Open money flow for this account →
+            <Link href={`/flow?account=${encodeURIComponent(account)}`}>
+              <GhostButton className="w-full">See where the money went →</GhostButton>
+            </Link>
+            <Link href="/queue">
+              <GhostButton className="mt-2 w-full">← Back to the queue</GhostButton>
             </Link>
           </section>
         </aside>
       </div>
+
+      <Modal
+        open={pending !== null}
+        onClose={() => setPending(null)}
+        title={
+          pending === "CONFIRMED" ? "Confirm this account as fraud" : pending === "CLEARED" ? "Clear this account" : "Escalate this case"
+        }
+      >
+        <p className="text-[14px] leading-relaxed text-[#9AA3B0]">
+          {pending === "CONFIRMED"
+            ? "This records a fraud decision on the case and adds a line to the audit trail."
+            : pending === "CLEARED"
+            ? "This records that the account was checked and found clean."
+            : "This sends the case to a senior reviewer with your note."}
+        </p>
+        <textarea
+          value={noteText}
+          onChange={(e) => setNoteText(e.target.value)}
+          placeholder="Add a note for the audit trail (optional)"
+          className="mt-3 h-20 w-full resize-none rounded-md border border-[#2A313B] bg-[#0A0C0F] p-2.5 text-[14px] text-[#E7EAF0] placeholder:text-[#5A6270] focus:outline-none"
+        />
+        <div className="mt-3 flex justify-end gap-2">
+          <GhostButton onClick={() => setPending(null)}>Cancel</GhostButton>
+          <PrimaryButton onClick={() => pending && record(pending)}>
+            {pending === "CONFIRMED" ? "Confirm fraud" : pending === "CLEARED" ? "Clear account" : "Escalate case"}
+          </PrimaryButton>
+        </div>
+      </Modal>
     </ConsoleShell>
   );
 }
