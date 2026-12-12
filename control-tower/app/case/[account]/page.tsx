@@ -441,10 +441,17 @@ export default function CasePage() {
           </section>
 
           <section className="px-4 py-3">
-            <Link href={`/flow?account=${encodeURIComponent(account)}`}>
-              <GhostButton className="w-full">See where the money went →</GhostButton>
-            </Link>
-            <Link href="/queue">
+            {source === "public" ? (
+              <p className="rounded-lg border border-[#2A313B] bg-[#12151A] px-3 py-2 text-[13px] leading-relaxed text-[#9AA3B0]">
+                The money-flow view is drawn from the sample network only, so there is nothing to draw for a
+                public-dataset account. The ring members above are the way to follow this money.
+              </p>
+            ) : (
+              <Link href={`/flow?account=${encodeURIComponent(account)}`}>
+                <GhostButton className="w-full">See where the money went →</GhostButton>
+              </Link>
+            )}
+            <Link href={source === "public" ? "/queue?d=ibm" : "/queue"}>
               <GhostButton className="mt-2 w-full">← Back to the queue</GhostButton>
             </Link>
           </section>
