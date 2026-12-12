@@ -24,6 +24,28 @@ const SEVERITY_TONE: Record<string, "danger" | "warn" | "info" | "neutral"> = {
   LOW: "neutral",
 };
 
+const INDICATORS: { key: string; label: string; question: string; match: RegExp }[] = [
+  { key: "pass", label: "Money in and straight out", question: "Did the account pass most of what it received onward?", match: /analyze_behavior|pass.?through|behavior/i },
+  { key: "ring", label: "Moves money in a loop", question: "Does the account sit inside a ring of accounts paying each other?", match: /detect_rings|ring/i },
+  { key: "hops", label: "Layers from the source", question: "Is the money several transfers away from the victim?", match: /expand_network|hop|network/i },
+  { key: "device", label: "Device shared with other accounts", question: "Is the same device used on accounts that were already flagged?", match: /shared_devices|device/i },
+  { key: "ip", label: "IP or fingerprint reused", question: "Is the same IP address or browser fingerprint used across accounts?", match: /shared_ips|ip address|ja3|fingerprint/i },
+  { key: "timing", label: "Bursts at odd hours", question: "Did the transfers arrive in bursts, or at unusual hours?", match: /temporal|burst|odd hour|night/i },
+];
+
+function indicatorsFrom(evidence: { type?: string; sourceTool?: string; description?: string }[]) {
+  return INDICATORS.map((ind) => {
+    const hit = evidence.find((e) => ind.match.test(`${e.type ?? ""} ${e.sourceTool ?? ""} ${e.description ?? ""}`));
+    return {
+      key: ind.key,
+      label: ind.label,
+      question: ind.question,
+      found: Boolean(hit),
+      detail: hit?.description ? hit.description.split(/(?<=[.!?])\s/)[0] : null,
+    };
+  });
+}
+
 export default function CasePage() {
   const params = useParams<{ account: string }>();
   const router = useRouter();
@@ -58,6 +80,7 @@ export default function CasePage() {
   }, [account]);
 
   const done = data?.steps.filter((s) => s.status === "COMPLETED").length ?? 0;
+  const indicators = useMemo(() => indicatorsFrom(data?.evidence ?? []), [data]);
   const totalMs = data?.steps.reduce((a, s) => a + (s.durationMs ?? 0), 0) ?? 0;
 
   const timeline = useMemo(() => {
@@ -245,6 +268,37 @@ export default function CasePage() {
         </div>
 
         <aside className="flex w-[400px] shrink-0 flex-col overflow-auto border-l border-[#1C2027] bg-[#0D0F13]">
+          <section className="border-b border-[#1C2027] px-4 py-3">
+            <h2 className="flex items-center text-[13px] font-bold uppercase tracking-[0.08em] text-[#7A8391]">
+              Indicators
+              <Help text="A checklist of the behaviours that usually mean a mule account. Each line is answered from this case's own evidence." />
+            </h2>
+            <ul className="mt-2 space-y-2">
+              {indicators.map((ind) => (
+                <li key={ind.key} className="flex gap-2">
+                  <span
+                    aria-hidden
+                    className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border text-[10px] font-bold ${
+                      ind.found ? "border-[#5A2A2E] bg-[#1E1114] text-[#F08B8E]" : "border-[#2A313B] bg-[#0F1216] text-[#5A6270]"
+                    }`}
+                  >
+                    {ind.found ? "!" : "–"}
+                  </span>
+                  <span>
+                    <span className={`text-[14px] ${ind.found ? "text-[#E7EAF0]" : "text-[#8A929E]"}`}>{ind.label}</span>
+                    <span className="block text-[12px] leading-snug text-[#6B7381]">
+                      {ind.found ? ind.detail : `${ind.question} Nothing in this case's evidence answers it.`}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-[12px] leading-snug text-[#5F6A78]">
+              These indicators are ours, chosen from the evidence this build collects. They are not RBIH&apos;s published
+              indicator list, which is not public.
+            </p>
+          </section>
+
           <section className="border-b border-[#1C2027] px-4 py-3">
             <h2 className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#7A8391]">What this means</h2>
             <ul className="mt-2 space-y-2">
