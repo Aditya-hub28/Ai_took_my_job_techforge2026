@@ -93,6 +93,8 @@ export default function ServicePage() {
                     name="from_name" // Match these names to your EmailJS Template {{from_name}}
                     type="text" 
                     placeholder="Full Name" 
+                    aria-label="Your full name"
+                    autoComplete="name"
                     required
                     className="w-full bg-transparent border border-gray-800 p-3 rounded-xl text-sm focus:border-[#CAFF33] outline-none text-white" 
                   />
@@ -100,12 +102,15 @@ export default function ServicePage() {
                     name="reply_to" // Match {{reply_to}}
                     type="email" 
                     placeholder="Work Email" 
+                    aria-label="Your work email address"
+                    autoComplete="email"
                     required
                     className="w-full bg-transparent border border-gray-800 p-3 rounded-xl text-sm focus:border-[#CAFF33] outline-none text-white" 
                   />
                   
                   <select 
                     name="service_type" // Match {{service_type}}
+                    aria-label="Which service you are asking about"
                     required
                     defaultValue=""
                     className="w-full bg-black border border-gray-800 p-3 rounded-xl text-sm focus:border-[#CAFF33] outline-none text-gray-400 cursor-pointer"
@@ -123,6 +128,7 @@ export default function ServicePage() {
                   <textarea 
                     name="message" // Match {{message}}
                     placeholder="Tell us about your organization's needs..."
+                    aria-label="What your organization needs"
                     required
                     className="w-full bg-transparent border border-gray-800 p-3 rounded-xl text-sm h-24 focus:border-[#CAFF33] outline-none resize-none text-white"
                   />

@@ -572,6 +572,7 @@ export default function PaymentSection({
           value={toUpi}
           onChange={(e) => setToUpi(e.target.value)}
           placeholder="UPI ID: e.g. name@upi"
+          aria-label="Recipient UPI ID"
           className={inputClass}
         />
 
@@ -580,6 +581,7 @@ export default function PaymentSection({
             value={toAccount}
             onChange={(e) => setToAccount(e.target.value.replace(/\D/g, ""))}
             placeholder="Recipient account ID *"
+            aria-label="Recipient account ID in the graph"
             className={inputClass}
           />
           <p className="text-[10px] text-gray-600 mt-1.5 px-1">
@@ -593,6 +595,7 @@ export default function PaymentSection({
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
           placeholder="Amount (₹) *"
+          aria-label="Amount in rupees"
           className={`${inputClass} text-lg font-semibold`}
         />
 
@@ -600,6 +603,7 @@ export default function PaymentSection({
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder="Note (optional) — Payment for…"
+          aria-label="Note on the payment, optional"
           rows={3}
           className={`${inputClass} resize-none`}
         />
