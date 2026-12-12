@@ -62,7 +62,14 @@ export default function FlowPage() {
         if (!alive) return;
         setData({ summary: d.summary, nodes: d.nodes ?? [], edges: d.edges ?? [], candidates: d.candidates ?? [], strategies: d.strategies ?? [] });
         setSource(d.source === "live" ? "live" : "sample");
-        setNote(d.note ?? null);
+        const origin = d.summary?.originAccount as string | undefined;
+        if (origin && origin !== account) {
+          setNote(
+            `You asked about ${account}. Nothing could be traced for that account, so this is the sample flow for ${origin} instead.`,
+          );
+        } else {
+          setNote(d.note ?? null);
+        }
         const b = (d.strategies ?? []).find((s: StrategyOption) => s.strategyId === "B");
         setStrategy(b ? "B" : (d.strategies ?? [])[0]?.strategyId ?? "");
       })
