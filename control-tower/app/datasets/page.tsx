@@ -421,9 +421,10 @@ export default function DatasetsPage() {
                 <p className="mt-2 text-[14px] leading-relaxed text-[#E7EAF0]">{sample.provenance}</p>
                 <p className="mt-2 text-[14px] leading-relaxed text-[#8A929E]">{sample.note}</p>
                 <p className="mt-2 text-[13px] text-[#8A929E]">
-                  {sample.metrics.labelledFraudTransfers} of its transfers carry the fraud label (
-                  {sample.metrics.labelledFraudTransferPct}%). The GNN is trained and evaluated on this set, so its
-                  reported scores belong here and nowhere else.
+                  {sample.metrics.labelledFraudTransfers === 0
+                    ? "The transfer file carries no per-transfer fraud label, only the account label, so precision and recall can only be stated at account level."
+                    : `${sample.metrics.labelledFraudTransfers} of its transfers carry the fraud label (${sample.metrics.labelledFraudTransferPct}%).`}{" "}
+                  The GNN is trained and evaluated on this set, so its reported scores belong here and nowhere else.
                 </p>
               </div>
               <p className="text-[14px] text-[#9AA3B0]">

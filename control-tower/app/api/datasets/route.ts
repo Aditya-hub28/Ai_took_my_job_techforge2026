@@ -21,6 +21,22 @@ function sharedDataDir(): string | null {
   return null;
 }
 
+function countNonZero(file: string, header: string): number | null {
+  try {
+    const lines = fs.readFileSync(file, "utf8").split("\n");
+    const at = lines[0].split(",").indexOf(header);
+    if (at < 0) return null;
+    let n = 0;
+    for (let i = 1; i < lines.length; i++) {
+      const v = lines[i].split(",")[at];
+      if (v && v.trim() !== "0" && v.trim() !== "") n += 1;
+    }
+    return n;
+  } catch {
+    return null;
+  }
+}
+
 function countRows(file: string, header: string): { rows: number; positives: number } | null {
   let text: string;
   try {
@@ -53,7 +69,7 @@ export async function GET() {
 
   const nodes = countRows(path.join(dir, "nodes.csv"), "is_fraud");
   const edges = countRows(path.join(dir, "transactions.csv"), "is_fraud_edge");
-  const rings = countRows(path.join(dir, "nodes.csv"), "ring_membership");
+  const ringAccounts = countNonZero(path.join(dir, "nodes.csv"), "ring_membership");
 
   let publicMetrics: unknown = null;
   let publicError: string | null = null;
@@ -83,7 +99,7 @@ export async function GET() {
           labelledFraudAccountPct: Number(((100 * nodes.positives) / nodes.rows).toFixed(2)),
           labelledFraudTransfers: edges.positives,
           labelledFraudTransferPct: Number(((100 * edges.positives) / edges.rows).toFixed(2)),
-          accountsInARing: rings ? rings.positives : null,
+          accountsInARing: ringAccounts,
         },
       }
     : null;
