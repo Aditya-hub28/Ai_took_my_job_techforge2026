@@ -1,6 +1,7 @@
 import PaymentSection from "../components/PaymentSection";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import BackendStatus from "../components/BackendStatus";
 
 export const metadata = {
   title: "Live Demo — MuleTrace",
@@ -16,14 +17,8 @@ export default function DemoPage() {
 
           {/* Left column — Header / Info */}
           <div className="flex flex-col mt-16 md:mt-20">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-2.5 w-2.5 rounded-full bg-[#CAFF33] opacity-60" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#CAFF33]" />
-              </span>
-              <span className="text-[#CAFF33] text-[11px] font-mono tracking-widest uppercase">
-                Live System
-              </span>
+            <div className="mb-4">
+              <BackendStatus />
             </div>
 
             <h1 className="text-2xl md:text-3xl font-bold text-white mb-3 leading-tight">

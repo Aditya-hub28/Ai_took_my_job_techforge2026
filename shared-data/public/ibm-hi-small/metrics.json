@@ -1,0 +1,85 @@
+{
+  "dataset": {
+    "name": "IBM AML HI-Small",
+    "short": "ibm-hi-small",
+    "kind": "public, synthetic, labelled",
+    "licence": "CDLA-Sharing-1.0",
+    "licence_url": "https://cdla.dev/sharing-1-0/",
+    "source_url": "https://huggingface.co/datasets/OsamaMIT/IBM-AML-HI",
+    "upstream": "IBM Transactions for Anti-Money Laundering, NeurIPS 2023 Datasets and Benchmarks",
+    "files": [
+      "HI-Small_Trans.csv",
+      "HI-Small_accounts.csv",
+      "HI-Small_Patterns.txt"
+    ],
+    "raw_bytes": 475664283
+  },
+  "recomputed": {
+    "transactions": 5078345,
+    "accounts": 515088,
+    "laundering_transactions": 5177,
+    "laundering_rate_pct": 0.1019,
+    "accounts_touching_laundering": 6357,
+    "accounts_touching_laundering_pct": 1.2342,
+    "total_amount": 30412817094319.89,
+    "date_from": "2022/09/01",
+    "date_to": "2022/09/18",
+    "payment_formats": {
+      "Cheque": 1864331,
+      "Credit Card": 1323324,
+      "ACH": 600797,
+      "Cash": 490891,
+      "Reinvestment": 481056,
+      "Wire": 171855,
+      "Bitcoin": 146091
+    },
+    "currencies": {
+      "Ruble": 10589498309435.95,
+      "Rupee": 9280027189468.04,
+      "Yen": 7667912684692.09,
+      "Mexican Peso": 766499875351.58,
+      "US Dollar": 589436924543.38,
+      "Yuan": 355448549429.78,
+      "Brazil Real": 336820409452.39,
+      "Euro": 302495780396.55,
+      "Shekel": 207462697795.75,
+      "Canadian Dollar": 83673668079.8,
+      "Swiss Franc": 76428522087.98,
+      "Saudi Riyal": 64042232804.47,
+      "Australian Dollar": 47325025022.65,
+      "UK Pound": 45742186229.45,
+      "Bitcoin": 3039533.81
+    },
+    "laundering_attempts": 370,
+    "attempt_typologies": {
+      "CYCLE": 54,
+      "GATHER-SCATTER": 51,
+      "BIPARTITE": 49,
+      "FAN-OUT": 48,
+      "SCATTER-GATHER": 44,
+      "STACK": 43,
+      "RANDOM": 41,
+      "FAN-IN": 40
+    },
+    "ring_member_slots": 3596
+  },
+  "score": {
+    "kind": "structural, deterministic, no labels used as input",
+    "formula": "0.40*pass_through + 0.22*reciprocity + 0.26*fan_out_norm + 0.12*busiest_hour_share",
+    "block_at": 0.75,
+    "review_at": 0.45,
+    "note": "This is not the GNN. The GNN in this repo is trained on the sample network and is not applied here."
+  },
+  "evaluation": {
+    "truth": "account appears in at least one transfer labelled Is Laundering = 1",
+    "base_rate_pct": 1.2342,
+    "precision_at_100": 0.15,
+    "precision_at_500": 0.108,
+    "precision_at_1000": 0.064,
+    "lift_at_100": 12.2,
+    "recall_at_review_or_block": 0.6928,
+    "rings_fully_flagged": 117,
+    "rings_total": 370
+  },
+  "generated_by": "ai-engine/prepare_public_dataset.py"
+}

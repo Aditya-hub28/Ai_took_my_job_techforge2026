@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import {
   Zap, RefreshCw, BarChart3, Fingerprint, Shuffle,
-  Link2, Network, Boxes, ChevronRight, Waves, Menu, X, Download, ShieldAlert, Bot
+  Link2, Network, Boxes, ChevronRight, Waves, Menu, X, Download, ShieldAlert, Bot,
+  ListOrdered, GitBranch, Share2, PlayCircle, Cpu, ChevronDown
 } from "lucide-react";
 import { v4 as uuidv4 } from "uuid";
 import MoneyRecoverySimulation from "../components/investigation/MoneyRecoverySimulation";
@@ -1488,7 +1490,10 @@ function BlockchainSection() {
   const liveEvents: Array<{ hash: string; event: string; account: string; risk: number; ts: string; block: number; model: string; decision: string }> =
     stats?.liveEvents?.length > 0
       ? stats.liveEvents.map((e: any, i: number) => ({
-          hash:     `0x${Math.random().toString(16).slice(2,6)}...${Math.random().toString(16).slice(2,6)}`,
+          // Deterministic: the same block and account always render the same
+          // hash. Math.random() used to run inside render, so a row showed a
+          // different hash every time it was expanded.
+          hash:     `0x${leafHash(e.accountId ?? `acc_${i}`, 19823441 + i)}`,
           event:    e.severity === "CRITICAL" ? "RING_DETECTED" : e.severity === "HIGH" ? "ACCOUNT_FLAGGED" : "SCORE_LOGGED",
           account:  e.accountId ?? `acc_${i}`,
           risk:     e.severity === "CRITICAL" ? 0.91 : e.severity === "HIGH" ? 0.78 : 0.42,
@@ -1499,15 +1504,25 @@ function BlockchainSection() {
         }))
       : MOCK_LOGS;
 
+  // When the stats endpoint is unreachable the audit log below is MOCK_LOGS,
+  // so the tiles must not claim LIVE status or measured immutability.
+  const usingSample = !(stats?.liveEvents?.length > 0);
+
   return (
     <div>
       <PageHeading eyebrow="Immutable Audit Trail" title="Blockchain" accent="Ledger"
         description="SHA256 leaf hashes, Merkle tree batching, async Step 14. Every fraud decision is committed on-chain. No PII stored." />
+      {usingSample && (
+        <div className="mb-5 rounded-xl border border-[#E9A23B]/30 bg-[#E9A23B]/[0.06] px-4 py-2.5 text-[11px] text-[#E9C46A]">
+          <strong>Sample rows.</strong> The stats endpoint did not answer, so this audit log is illustrative. Hashes are
+          derived from block index and account id, so they stay stable, but no chain produced them.
+        </div>
+      )}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
-        <StatCard label="Status"       value="LIVE"      sub="50 events / 5s batching"    accent="#CAFF33" />
+        <StatCard label="Status"       value={usingSample ? "SAMPLE" : "LIVE"} sub={usingSample ? "no backend, illustrative" : "50 events / 5s batching"} accent={usingSample ? "#E9A23B" : "#CAFF33"} />
         <StatCard label="Merkle Depth" value="6"         sub="SHA256 leaf hash"            accent="#a855f7" />
         <StatCard label="Latest Block" value={`#${liveEvents[0]?.block ?? 19823441}`} sub="Last committed batch" accent="#3b82f6" />
-        <StatCard label="Immutability" value="100%"      sub="No PII on-chain"             accent="#facc15" />
+        <StatCard label="Immutability" value={usingSample ? "—" : "100%"} sub={usingSample ? "not measured" : "No PII on-chain"} accent="#facc15" />
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <Card className="overflow-hidden">
@@ -2070,6 +2085,58 @@ function MetricsSection() {
   );
 }
 
+// 32-bit FNV-1a over "block:account", printed as two 4-hex-digit groups, so a
+// given block and account always render the same hash.
+function leafHash(account: string, block: number): string {
+  let h = 0x811c9dc5;
+  const input = `${block}:${account}`;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  const a = (h >>> 16).toString(16).padStart(4, "0");
+  const b = (h & 0xffff).toString(16).padStart(4, "0");
+  return `${a}...${b}`;
+}
+
+function RailLink({ href, label, icon: Icon, onClick }: { href: string; label: string; icon: any; onClick?: () => void }) {
+  return (
+    <Link href={href} onClick={onClick}
+      className="flex items-center gap-3 px-3 py-2 rounded-xl border border-transparent text-white/70 hover:text-white/90 hover:bg-white/[0.03] hover:border-white/[0.06] transition-all duration-150">
+      <Icon className="w-4 h-4 shrink-0" />
+      <span className="text-[12px] font-semibold tracking-tight">{label}</span>
+    </Link>
+  );
+}
+
+function RailGroup({ label, icon: Icon, open, onToggle, items, active, onSelect }: {
+  label: string; icon: any; open: boolean; onToggle: () => void;
+  items: readonly { id: string; label: string; icon: any }[];
+  active: string; onSelect: (id: any) => void;
+}) {
+  return (
+    <div>
+      <button onClick={onToggle}
+        className="w-full flex items-center gap-3 px-3 py-2 rounded-xl border border-transparent text-white/70 hover:text-white/90 hover:bg-white/[0.03] transition-all duration-150">
+        <Icon className="w-4 h-4 shrink-0" />
+        <span className="text-[12px] font-semibold tracking-tight">{label}</span>
+        <ChevronDown className={`w-3.5 h-3.5 ml-auto transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open && (
+        <div className="mt-0.5 ml-4 pl-2 space-y-0.5 border-l border-white/[0.07]">
+          {items.map(({ id, label: l, icon: I }) => (
+            <button key={id} onClick={() => onSelect(id)}
+              className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-left transition-colors ${active === id ? "bg-[#CAFF33]/[0.1] text-[#CAFF33]" : "text-white/65 hover:text-white/90 hover:bg-white/[0.03]"}`}>
+              <I className="w-3.5 h-3.5 shrink-0" />
+              <span className="text-[11.5px] font-medium tracking-tight">{l}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function FraudDashboard() {
   const [active,         setActive]         = useState<View>("simulator");
   const [initialAccount, setInitialAccount] = useState("10004");
@@ -2112,44 +2179,42 @@ export default function FraudDashboard() {
     investigation: <AgenticInvestigationWorkstation initialAccount={initialAccount} />,
   };
 
-  const NAV_GROUPS = [
-    { label: "Detection",    items: NAV.slice(0, 3) },
-    { label: "Signals",      items: NAV.slice(3, 6) },
-    { label: "Analytics",    items: NAV.slice(6, 9) },
-    { label: "Intervention", items: NAV.slice(9, 11) },
-  ];
+  // Six top-level destinations. The model and case tabs stay reachable, but one
+  // level down, so they stop competing with the queue for attention.
+  const CASE_TABS  = NAV.filter(n => n.id === "recovery" || n.id === "investigation");
+  const MODEL_TABS = NAV.filter(n => n.id !== "recovery" && n.id !== "investigation");
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (CASE_TABS.some(t => t.id === active)) setOpenGroup("Cases");
+    else if (MODEL_TABS.some(t => t.id === active)) setOpenGroup("Models");
+  }, [active]);
 
   const SidebarContent = () => (
     <>
-      <div className="mb-7 px-3">
-        <div className="flex items-center gap-2.5 mb-1">
-          <div className="w-6 h-6 rounded-lg bg-[#CAFF33]/15 border border-[#CAFF33]/25 flex items-center justify-center">
-            <div className="w-2.5 h-2.5 rounded-sm bg-[#CAFF33]" />
-          </div>
-          <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/70">MuleTrace AI</p>
-            <p className="text-[9px] text-white/60 font-mono">Fraud Intelligence</p>
-          </div>
-        </div>
+      <div className="mb-5 px-3">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/60">Model workspace</p>
+        <p className="mt-1 text-[12px] leading-snug text-white/40">Checks and models, grouped. Everything else is in the bar above.</p>
+        <span className={`mt-2 inline-flex items-center gap-1.5 rounded border px-2 py-1 text-[8.5px] font-bold uppercase tracking-[0.12em] ${stats ? "border-[#1D3A2C] bg-[#0D1913] text-[#6FD3A2]" : "border-[#4A3F22] bg-[#1A160D] text-[#E9C46A]"}`}>
+          <span className={`h-1.5 w-1.5 rounded-full ${stats ? "bg-[#3FBF7F]" : "bg-[#E9A23B]"}`} />
+          {stats ? "Live stats" : "Sample data"}
+        </span>
       </div>
 
-      <nav className="flex-1 space-y-5">
-        {NAV_GROUPS.map(group => (
-          <div key={group.label}>
-            <p className="text-[8px] font-black uppercase tracking-[0.3em] text-white/60 px-3 mb-1">{group.label}</p>
-            <div className="space-y-0.5">
-              {group.items.map(({ id, label, icon: Icon }) => (
-                <button key={id} onClick={() => { setActive(id); setSidebarOpen(false); }}
-                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all duration-150 group ${active === id ? "bg-[#CAFF33]/[0.1] border border-[#CAFF33]/20" : "border border-transparent hover:bg-white/[0.03] hover:border-white/[0.06]"}`}>
-                  <Icon className={`w-4 h-4 shrink-0 transition-colors ${active === id ? "text-[#CAFF33]" : "text-white/65 group-hover:text-white/80"}`} />
-                  <span className={`text-[12px] font-semibold tracking-tight ${active === id ? "text-[#CAFF33]" : "text-white/70 group-hover:text-white/90"}`}>{label}</span>
-                  {active === id && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-[#CAFF33]" style={{ boxShadow: "0 0 6px #CAFF33" }} />}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+      <nav className="flex-1 space-y-1">
+        <RailGroup label="Cases" icon={ShieldAlert}
+          open={openGroup === "Cases"}
+          onToggle={() => setOpenGroup(openGroup === "Cases" ? null : "Cases")}
+          items={CASE_TABS} active={active}
+          onSelect={(id) => { setActive(id); setSidebarOpen(false); }} />
+        <RailGroup label="Models" icon={Cpu}
+          open={openGroup === "Models"}
+          onToggle={() => setOpenGroup(openGroup === "Models" ? null : "Models")}
+          items={MODEL_TABS} active={active}
+          onSelect={(id) => { setActive(id); setSidebarOpen(false); }} />
       </nav>
+
+
 
       
      

@@ -1,0 +1,2592 @@
+[
+  {
+    "ring": "R-001",
+    "typology": "FAN-OUT",
+    "accounts": 14,
+    "transfers": 13,
+    "amount": 2597637201.08
+  },
+  {
+    "ring": "R-002",
+    "typology": "STACK",
+    "accounts": 39,
+    "transfers": 26,
+    "amount": 1002407781.99
+  },
+  {
+    "ring": "R-003",
+    "typology": "CYCLE",
+    "accounts": 11,
+    "transfers": 11,
+    "amount": 988899223.67
+  },
+  {
+    "ring": "R-004",
+    "typology": "RANDOM",
+    "accounts": 9,
+    "transfers": 8,
+    "amount": 545261547.7
+  },
+  {
+    "ring": "R-005",
+    "typology": "SCATTER-GATHER",
+    "accounts": 15,
+    "transfers": 26,
+    "amount": 492232545.86
+  },
+  {
+    "ring": "R-006",
+    "typology": "GATHER-SCATTER",
+    "accounts": 18,
+    "transfers": 17,
+    "amount": 417663184.24
+  },
+  {
+    "ring": "R-007",
+    "typology": "SCATTER-GATHER",
+    "accounts": 15,
+    "transfers": 26,
+    "amount": 362256240.83
+  },
+  {
+    "ring": "R-008",
+    "typology": "SCATTER-GATHER",
+    "accounts": 18,
+    "transfers": 32,
+    "amount": 267135089.28
+  },
+  {
+    "ring": "R-009",
+    "typology": "BIPARTITE",
+    "accounts": 24,
+    "transfers": 12,
+    "amount": 246609120.16
+  },
+  {
+    "ring": "R-010",
+    "typology": "FAN-OUT",
+    "accounts": 9,
+    "transfers": 8,
+    "amount": 216239740.57
+  },
+  {
+    "ring": "R-011",
+    "typology": "SCATTER-GATHER",
+    "accounts": 14,
+    "transfers": 24,
+    "amount": 160427193.63
+  },
+  {
+    "ring": "R-012",
+    "typology": "GATHER-SCATTER",
+    "accounts": 29,
+    "transfers": 28,
+    "amount": 158505163.63
+  },
+  {
+    "ring": "R-013",
+    "typology": "GATHER-SCATTER",
+    "accounts": 4,
+    "transfers": 6,
+    "amount": 145599828.54
+  },
+  {
+    "ring": "R-014",
+    "typology": "GATHER-SCATTER",
+    "accounts": 27,
+    "transfers": 26,
+    "amount": 119417138.66
+  },
+  {
+    "ring": "R-015",
+    "typology": "SCATTER-GATHER",
+    "accounts": 15,
+    "transfers": 26,
+    "amount": 107902317.3
+  },
+  {
+    "ring": "R-016",
+    "typology": "GATHER-SCATTER",
+    "accounts": 22,
+    "transfers": 21,
+    "amount": 78532011.99
+  },
+  {
+    "ring": "R-017",
+    "typology": "GATHER-SCATTER",
+    "accounts": 15,
+    "transfers": 14,
+    "amount": 72723632.77
+  },
+  {
+    "ring": "R-018",
+    "typology": "GATHER-SCATTER",
+    "accounts": 15,
+    "transfers": 14,
+    "amount": 69255035.61
+  },
+  {
+    "ring": "R-019",
+    "typology": "STACK",
+    "accounts": 21,
+    "transfers": 14,
+    "amount": 59623809.02
+  },
+  {
+    "ring": "R-020",
+    "typology": "SCATTER-GATHER",
+    "accounts": 3,
+    "transfers": 4,
+    "amount": 46902834.21
+  },
+  {
+    "ring": "R-021",
+    "typology": "GATHER-SCATTER",
+    "accounts": 16,
+    "transfers": 21,
+    "amount": 39596114.21
+  },
+  {
+    "ring": "R-022",
+    "typology": "GATHER-SCATTER",
+    "accounts": 23,
+    "transfers": 22,
+    "amount": 38649816.96
+  },
+  {
+    "ring": "R-023",
+    "typology": "BIPARTITE",
+    "accounts": 4,
+    "transfers": 2,
+    "amount": 29013698.45
+  },
+  {
+    "ring": "R-024",
+    "typology": "STACK",
+    "accounts": 24,
+    "transfers": 16,
+    "amount": 24572684.34
+  },
+  {
+    "ring": "R-025",
+    "typology": "FAN-IN",
+    "accounts": 12,
+    "transfers": 11,
+    "amount": 24238151.23
+  },
+  {
+    "ring": "R-026",
+    "typology": "BIPARTITE",
+    "accounts": 12,
+    "transfers": 6,
+    "amount": 22140729.11
+  },
+  {
+    "ring": "R-027",
+    "typology": "SCATTER-GATHER",
+    "accounts": 16,
+    "transfers": 28,
+    "amount": 21417965.44
+  },
+  {
+    "ring": "R-028",
+    "typology": "FAN-IN",
+    "accounts": 14,
+    "transfers": 13,
+    "amount": 19857558.9
+  },
+  {
+    "ring": "R-029",
+    "typology": "SCATTER-GATHER",
+    "accounts": 15,
+    "transfers": 26,
+    "amount": 17740024.05
+  },
+  {
+    "ring": "R-030",
+    "typology": "SCATTER-GATHER",
+    "accounts": 17,
+    "transfers": 30,
+    "amount": 15711474.85
+  },
+  {
+    "ring": "R-031",
+    "typology": "GATHER-SCATTER",
+    "accounts": 21,
+    "transfers": 20,
+    "amount": 14630326.51
+  },
+  {
+    "ring": "R-032",
+    "typology": "GATHER-SCATTER",
+    "accounts": 3,
+    "transfers": 5,
+    "amount": 14253301.55
+  },
+  {
+    "ring": "R-033",
+    "typology": "FAN-IN",
+    "accounts": 17,
+    "transfers": 16,
+    "amount": 13263529.18
+  },
+  {
+    "ring": "R-034",
+    "typology": "BIPARTITE",
+    "accounts": 18,
+    "transfers": 9,
+    "amount": 12733278.4
+  },
+  {
+    "ring": "R-035",
+    "typology": "BIPARTITE",
+    "accounts": 18,
+    "transfers": 9,
+    "amount": 12303835.44
+  },
+  {
+    "ring": "R-036",
+    "typology": "FAN-IN",
+    "accounts": 11,
+    "transfers": 10,
+    "amount": 11968318.96
+  },
+  {
+    "ring": "R-037",
+    "typology": "SCATTER-GATHER",
+    "accounts": 10,
+    "transfers": 16,
+    "amount": 11356901.49
+  },
+  {
+    "ring": "R-038",
+    "typology": "GATHER-SCATTER",
+    "accounts": 18,
+    "transfers": 17,
+    "amount": 10824491.49
+  },
+  {
+    "ring": "R-039",
+    "typology": "BIPARTITE",
+    "accounts": 24,
+    "transfers": 12,
+    "amount": 9427160.64
+  },
+  {
+    "ring": "R-040",
+    "typology": "FAN-OUT",
+    "accounts": 14,
+    "transfers": 13,
+    "amount": 7172580.55
+  },
+  {
+    "ring": "R-041",
+    "typology": "FAN-OUT",
+    "accounts": 17,
+    "transfers": 16,
+    "amount": 5902220.57
+  },
+  {
+    "ring": "R-042",
+    "typology": "RANDOM",
+    "accounts": 11,
+    "transfers": 10,
+    "amount": 5756927.45
+  },
+  {
+    "ring": "R-043",
+    "typology": "RANDOM",
+    "accounts": 9,
+    "transfers": 8,
+    "amount": 5278689.95
+  },
+  {
+    "ring": "R-044",
+    "typology": "STACK",
+    "accounts": 45,
+    "transfers": 30,
+    "amount": 5134020.38
+  },
+  {
+    "ring": "R-045",
+    "typology": "BIPARTITE",
+    "accounts": 28,
+    "transfers": 14,
+    "amount": 4643004.96
+  },
+  {
+    "ring": "R-046",
+    "typology": "BIPARTITE",
+    "accounts": 26,
+    "transfers": 13,
+    "amount": 4595007.65
+  },
+  {
+    "ring": "R-047",
+    "typology": "STACK",
+    "accounts": 42,
+    "transfers": 28,
+    "amount": 4565730.23
+  },
+  {
+    "ring": "R-048",
+    "typology": "FAN-OUT",
+    "accounts": 17,
+    "transfers": 16,
+    "amount": 4529587.27
+  },
+  {
+    "ring": "R-049",
+    "typology": "STACK",
+    "accounts": 45,
+    "transfers": 30,
+    "amount": 4528073.91
+  },
+  {
+    "ring": "R-050",
+    "typology": "STACK",
+    "accounts": 24,
+    "transfers": 16,
+    "amount": 4096330.12
+  },
+  {
+    "ring": "R-051",
+    "typology": "STACK",
+    "accounts": 15,
+    "transfers": 10,
+    "amount": 4068670.48
+  },
+  {
+    "ring": "R-052",
+    "typology": "RANDOM",
+    "accounts": 11,
+    "transfers": 10,
+    "amount": 4009049.79
+  },
+  {
+    "ring": "R-053",
+    "typology": "FAN-IN",
+    "accounts": 13,
+    "transfers": 12,
+    "amount": 3639590.11
+  },
+  {
+    "ring": "R-054",
+    "typology": "STACK",
+    "accounts": 21,
+    "transfers": 14,
+    "amount": 3519267.73
+  },
+  {
+    "ring": "R-055",
+    "typology": "GATHER-SCATTER",
+    "accounts": 9,
+    "transfers": 8,
+    "amount": 3360259.5
+  },
+  {
+    "ring": "R-056",
+    "typology": "GATHER-SCATTER",
+    "accounts": 27,
+    "transfers": 26,
+    "amount": 3220168.18
+  },
+  {
+    "ring": "R-057",
+    "typology": "GATHER-SCATTER",
+    "accounts": 23,
+    "transfers": 22,
+    "amount": 2988489.75
+  },
+  {
+    "ring": "R-058",
+    "typology": "FAN-OUT",
+    "accounts": 8,
+    "transfers": 7,
+    "amount": 2899085.37
+  },
+  {
+    "ring": "R-059",
+    "typology": "FAN-OUT",
+    "accounts": 17,
+    "transfers": 16,
+    "amount": 2874161.08
+  },
+  {
+    "ring": "R-060",
+    "typology": "FAN-OUT",
+    "accounts": 15,
+    "transfers": 14,
+    "amount": 2723302.05
+  },
+  {
+    "ring": "R-061",
+    "typology": "GATHER-SCATTER",
+    "accounts": 26,
+    "transfers": 25,
+    "amount": 2691920.98
+  },
+  {
+    "ring": "R-062",
+    "typology": "SCATTER-GATHER",
+    "accounts": 18,
+    "transfers": 32,
+    "amount": 2613514.38
+  },
+  {
+    "ring": "R-063",
+    "typology": "BIPARTITE",
+    "accounts": 30,
+    "transfers": 15,
+    "amount": 2578276.47
+  },
+  {
+    "ring": "R-064",
+    "typology": "STACK",
+    "accounts": 33,
+    "transfers": 22,
+    "amount": 2534471.14
+  },
+  {
+    "ring": "R-065",
+    "typology": "STACK",
+    "accounts": 33,
+    "transfers": 22,
+    "amount": 2426532.24
+  },
+  {
+    "ring": "R-066",
+    "typology": "SCATTER-GATHER",
+    "accounts": 14,
+    "transfers": 24,
+    "amount": 2355579.07
+  },
+  {
+    "ring": "R-067",
+    "typology": "CYCLE",
+    "accounts": 10,
+    "transfers": 10,
+    "amount": 2280382.15
+  },
+  {
+    "ring": "R-068",
+    "typology": "GATHER-SCATTER",
+    "accounts": 26,
+    "transfers": 25,
+    "amount": 2177713.94
+  },
+  {
+    "ring": "R-069",
+    "typology": "SCATTER-GATHER",
+    "accounts": 15,
+    "transfers": 26,
+    "amount": 2173370.46
+  },
+  {
+    "ring": "R-070",
+    "typology": "CYCLE",
+    "accounts": 3,
+    "transfers": 3,
+    "amount": 2071069.94
+  },
+  {
+    "ring": "R-071",
+    "typology": "RANDOM",
+    "accounts": 10,
+    "transfers": 9,
+    "amount": 1997413.5
+  },
+  {
+    "ring": "R-072",
+    "typology": "FAN-OUT",
+    "accounts": 8,
+    "transfers": 7,
+    "amount": 1941614.16
+  },
+  {
+    "ring": "R-073",
+    "typology": "GATHER-SCATTER",
+    "accounts": 27,
+    "transfers": 26,
+    "amount": 1855625.62
+  },
+  {
+    "ring": "R-074",
+    "typology": "SCATTER-GATHER",
+    "accounts": 15,
+    "transfers": 26,
+    "amount": 1831374.81
+  },
+  {
+    "ring": "R-075",
+    "typology": "SCATTER-GATHER",
+    "accounts": 14,
+    "transfers": 24,
+    "amount": 1765617.45
+  },
+  {
+    "ring": "R-076",
+    "typology": "GATHER-SCATTER",
+    "accounts": 22,
+    "transfers": 21,
+    "amount": 1737436.8
+  },
+  {
+    "ring": "R-077",
+    "typology": "CYCLE",
+    "accounts": 7,
+    "transfers": 7,
+    "amount": 1685916.68
+  },
+  {
+    "ring": "R-078",
+    "typology": "STACK",
+    "accounts": 21,
+    "transfers": 14,
+    "amount": 1623945.13
+  },
+  {
+    "ring": "R-079",
+    "typology": "FAN-IN",
+    "accounts": 9,
+    "transfers": 8,
+    "amount": 1623218.74
+  },
+  {
+    "ring": "R-080",
+    "typology": "GATHER-SCATTER",
+    "accounts": 13,
+    "transfers": 12,
+    "amount": 1613595.2
+  },
+  {
+    "ring": "R-081",
+    "typology": "GATHER-SCATTER",
+    "accounts": 28,
+    "transfers": 27,
+    "amount": 1591928.02
+  },
+  {
+    "ring": "R-082",
+    "typology": "SCATTER-GATHER",
+    "accounts": 5,
+    "transfers": 6,
+    "amount": 1528738.25
+  },
+  {
+    "ring": "R-083",
+    "typology": "CYCLE",
+    "accounts": 7,
+    "transfers": 7,
+    "amount": 1487623.69
+  },
+  {
+    "ring": "R-084",
+    "typology": "CYCLE",
+    "accounts": 6,
+    "transfers": 6,
+    "amount": 1472223.01
+  },
+  {
+    "ring": "R-085",
+    "typology": "STACK",
+    "accounts": 18,
+    "transfers": 12,
+    "amount": 1470859.13
+  },
+  {
+    "ring": "R-086",
+    "typology": "SCATTER-GATHER",
+    "accounts": 9,
+    "transfers": 14,
+    "amount": 1468376.57
+  },
+  {
+    "ring": "R-087",
+    "typology": "FAN-OUT",
+    "accounts": 4,
+    "transfers": 3,
+    "amount": 1402835.37
+  },
+  {
+    "ring": "R-088",
+    "typology": "SCATTER-GATHER",
+    "accounts": 8,
+    "transfers": 12,
+    "amount": 1382271.21
+  },
+  {
+    "ring": "R-089",
+    "typology": "BIPARTITE",
+    "accounts": 16,
+    "transfers": 8,
+    "amount": 1373256.74
+  },
+  {
+    "ring": "R-090",
+    "typology": "SCATTER-GATHER",
+    "accounts": 5,
+    "transfers": 6,
+    "amount": 1370561.52
+  },
+  {
+    "ring": "R-091",
+    "typology": "BIPARTITE",
+    "accounts": 22,
+    "transfers": 11,
+    "amount": 1368799.06
+  },
+  {
+    "ring": "R-092",
+    "typology": "FAN-OUT",
+    "accounts": 9,
+    "transfers": 8,
+    "amount": 1328343.35
+  },
+  {
+    "ring": "R-093",
+    "typology": "STACK",
+    "accounts": 18,
+    "transfers": 12,
+    "amount": 1319064.65
+  },
+  {
+    "ring": "R-094",
+    "typology": "GATHER-SCATTER",
+    "accounts": 9,
+    "transfers": 8,
+    "amount": 1316358.35
+  },
+  {
+    "ring": "R-095",
+    "typology": "CYCLE",
+    "accounts": 5,
+    "transfers": 5,
+    "amount": 1270735.08
+  },
+  {
+    "ring": "R-096",
+    "typology": "BIPARTITE",
+    "accounts": 14,
+    "transfers": 7,
+    "amount": 1218698.5
+  },
+  {
+    "ring": "R-097",
+    "typology": "BIPARTITE",
+    "accounts": 12,
+    "transfers": 6,
+    "amount": 1206886.31
+  },
+  {
+    "ring": "R-098",
+    "typology": "GATHER-SCATTER",
+    "accounts": 8,
+    "transfers": 7,
+    "amount": 1200286.27
+  },
+  {
+    "ring": "R-099",
+    "typology": "STACK",
+    "accounts": 33,
+    "transfers": 22,
+    "amount": 1193601.12
+  },
+  {
+    "ring": "R-100",
+    "typology": "FAN-OUT",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 1166589.55
+  },
+  {
+    "ring": "R-101",
+    "typology": "GATHER-SCATTER",
+    "accounts": 18,
+    "transfers": 17,
+    "amount": 1150866.58
+  },
+  {
+    "ring": "R-102",
+    "typology": "FAN-OUT",
+    "accounts": 13,
+    "transfers": 12,
+    "amount": 1110447.92
+  },
+  {
+    "ring": "R-103",
+    "typology": "STACK",
+    "accounts": 15,
+    "transfers": 10,
+    "amount": 1096823.39
+  },
+  {
+    "ring": "R-104",
+    "typology": "FAN-OUT",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 1065254.34
+  },
+  {
+    "ring": "R-105",
+    "typology": "BIPARTITE",
+    "accounts": 18,
+    "transfers": 9,
+    "amount": 1042381.43
+  },
+  {
+    "ring": "R-106",
+    "typology": "BIPARTITE",
+    "accounts": 24,
+    "transfers": 12,
+    "amount": 1037945.87
+  },
+  {
+    "ring": "R-107",
+    "typology": "STACK",
+    "accounts": 9,
+    "transfers": 6,
+    "amount": 1019833.86
+  },
+  {
+    "ring": "R-108",
+    "typology": "BIPARTITE",
+    "accounts": 14,
+    "transfers": 7,
+    "amount": 1017707.27
+  },
+  {
+    "ring": "R-109",
+    "typology": "FAN-OUT",
+    "accounts": 17,
+    "transfers": 16,
+    "amount": 1008796.36
+  },
+  {
+    "ring": "R-110",
+    "typology": "STACK",
+    "accounts": 21,
+    "transfers": 14,
+    "amount": 1003142.73
+  },
+  {
+    "ring": "R-111",
+    "typology": "FAN-OUT",
+    "accounts": 12,
+    "transfers": 11,
+    "amount": 979549.57
+  },
+  {
+    "ring": "R-112",
+    "typology": "SCATTER-GATHER",
+    "accounts": 13,
+    "transfers": 22,
+    "amount": 971811.64
+  },
+  {
+    "ring": "R-113",
+    "typology": "STACK",
+    "accounts": 12,
+    "transfers": 8,
+    "amount": 944459.55
+  },
+  {
+    "ring": "R-114",
+    "typology": "BIPARTITE",
+    "accounts": 10,
+    "transfers": 5,
+    "amount": 927036.46
+  },
+  {
+    "ring": "R-115",
+    "typology": "FAN-IN",
+    "accounts": 17,
+    "transfers": 16,
+    "amount": 900035.39
+  },
+  {
+    "ring": "R-116",
+    "typology": "CYCLE",
+    "accounts": 4,
+    "transfers": 4,
+    "amount": 894033.04
+  },
+  {
+    "ring": "R-117",
+    "typology": "FAN-OUT",
+    "accounts": 10,
+    "transfers": 9,
+    "amount": 839298.36
+  },
+  {
+    "ring": "R-118",
+    "typology": "FAN-OUT",
+    "accounts": 12,
+    "transfers": 11,
+    "amount": 804490.65
+  },
+  {
+    "ring": "R-119",
+    "typology": "RANDOM",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 800988.03
+  },
+  {
+    "ring": "R-120",
+    "typology": "RANDOM",
+    "accounts": 4,
+    "transfers": 3,
+    "amount": 787767.62
+  },
+  {
+    "ring": "R-121",
+    "typology": "CYCLE",
+    "accounts": 3,
+    "transfers": 3,
+    "amount": 786397.02
+  },
+  {
+    "ring": "R-122",
+    "typology": "CYCLE",
+    "accounts": 8,
+    "transfers": 8,
+    "amount": 783404.15
+  },
+  {
+    "ring": "R-123",
+    "typology": "GATHER-SCATTER",
+    "accounts": 25,
+    "transfers": 24,
+    "amount": 780847.25
+  },
+  {
+    "ring": "R-124",
+    "typology": "BIPARTITE",
+    "accounts": 12,
+    "transfers": 6,
+    "amount": 763442.68
+  },
+  {
+    "ring": "R-125",
+    "typology": "GATHER-SCATTER",
+    "accounts": 20,
+    "transfers": 19,
+    "amount": 738786.24
+  },
+  {
+    "ring": "R-126",
+    "typology": "SCATTER-GATHER",
+    "accounts": 15,
+    "transfers": 26,
+    "amount": 734625.45
+  },
+  {
+    "ring": "R-127",
+    "typology": "STACK",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 696778.27
+  },
+  {
+    "ring": "R-128",
+    "typology": "CYCLE",
+    "accounts": 10,
+    "transfers": 10,
+    "amount": 696219.68
+  },
+  {
+    "ring": "R-129",
+    "typology": "FAN-IN",
+    "accounts": 13,
+    "transfers": 12,
+    "amount": 671162.25
+  },
+  {
+    "ring": "R-130",
+    "typology": "CYCLE",
+    "accounts": 5,
+    "transfers": 5,
+    "amount": 618387.48
+  },
+  {
+    "ring": "R-131",
+    "typology": "RANDOM",
+    "accounts": 8,
+    "transfers": 7,
+    "amount": 585211.07
+  },
+  {
+    "ring": "R-132",
+    "typology": "SCATTER-GATHER",
+    "accounts": 8,
+    "transfers": 12,
+    "amount": 556587.38
+  },
+  {
+    "ring": "R-133",
+    "typology": "STACK",
+    "accounts": 36,
+    "transfers": 24,
+    "amount": 542349.54
+  },
+  {
+    "ring": "R-134",
+    "typology": "CYCLE",
+    "accounts": 7,
+    "transfers": 7,
+    "amount": 529863.65
+  },
+  {
+    "ring": "R-135",
+    "typology": "CYCLE",
+    "accounts": 11,
+    "transfers": 11,
+    "amount": 509253.95
+  },
+  {
+    "ring": "R-136",
+    "typology": "FAN-OUT",
+    "accounts": 16,
+    "transfers": 15,
+    "amount": 501895.42
+  },
+  {
+    "ring": "R-137",
+    "typology": "GATHER-SCATTER",
+    "accounts": 14,
+    "transfers": 15,
+    "amount": 489228.7
+  },
+  {
+    "ring": "R-138",
+    "typology": "RANDOM",
+    "accounts": 12,
+    "transfers": 11,
+    "amount": 464923.03
+  },
+  {
+    "ring": "R-139",
+    "typology": "FAN-OUT",
+    "accounts": 7,
+    "transfers": 6,
+    "amount": 453690.48
+  },
+  {
+    "ring": "R-140",
+    "typology": "FAN-OUT",
+    "accounts": 13,
+    "transfers": 12,
+    "amount": 453354.12
+  },
+  {
+    "ring": "R-141",
+    "typology": "BIPARTITE",
+    "accounts": 26,
+    "transfers": 13,
+    "amount": 451858.62
+  },
+  {
+    "ring": "R-142",
+    "typology": "FAN-IN",
+    "accounts": 9,
+    "transfers": 8,
+    "amount": 438097.09
+  },
+  {
+    "ring": "R-143",
+    "typology": "GATHER-SCATTER",
+    "accounts": 28,
+    "transfers": 27,
+    "amount": 432255.89
+  },
+  {
+    "ring": "R-144",
+    "typology": "FAN-OUT",
+    "accounts": 13,
+    "transfers": 12,
+    "amount": 410214.63
+  },
+  {
+    "ring": "R-145",
+    "typology": "GATHER-SCATTER",
+    "accounts": 7,
+    "transfers": 6,
+    "amount": 395751.54
+  },
+  {
+    "ring": "R-146",
+    "typology": "SCATTER-GATHER",
+    "accounts": 15,
+    "transfers": 26,
+    "amount": 352882.0
+  },
+  {
+    "ring": "R-147",
+    "typology": "GATHER-SCATTER",
+    "accounts": 25,
+    "transfers": 24,
+    "amount": 328011.72
+  },
+  {
+    "ring": "R-148",
+    "typology": "SCATTER-GATHER",
+    "accounts": 9,
+    "transfers": 14,
+    "amount": 281873.71
+  },
+  {
+    "ring": "R-149",
+    "typology": "GATHER-SCATTER",
+    "accounts": 23,
+    "transfers": 22,
+    "amount": 274475.93
+  },
+  {
+    "ring": "R-150",
+    "typology": "FAN-OUT",
+    "accounts": 5,
+    "transfers": 4,
+    "amount": 274416.88
+  },
+  {
+    "ring": "R-151",
+    "typology": "FAN-OUT",
+    "accounts": 14,
+    "transfers": 13,
+    "amount": 273509.59
+  },
+  {
+    "ring": "R-152",
+    "typology": "BIPARTITE",
+    "accounts": 14,
+    "transfers": 7,
+    "amount": 260646.99
+  },
+  {
+    "ring": "R-153",
+    "typology": "GATHER-SCATTER",
+    "accounts": 27,
+    "transfers": 26,
+    "amount": 259685.07
+  },
+  {
+    "ring": "R-154",
+    "typology": "GATHER-SCATTER",
+    "accounts": 4,
+    "transfers": 6,
+    "amount": 256999.33
+  },
+  {
+    "ring": "R-155",
+    "typology": "STACK",
+    "accounts": 4,
+    "transfers": 4,
+    "amount": 239026.28
+  },
+  {
+    "ring": "R-156",
+    "typology": "GATHER-SCATTER",
+    "accounts": 4,
+    "transfers": 6,
+    "amount": 237781.85
+  },
+  {
+    "ring": "R-157",
+    "typology": "CYCLE",
+    "accounts": 10,
+    "transfers": 10,
+    "amount": 235451.48
+  },
+  {
+    "ring": "R-158",
+    "typology": "GATHER-SCATTER",
+    "accounts": 23,
+    "transfers": 22,
+    "amount": 234425.91
+  },
+  {
+    "ring": "R-159",
+    "typology": "RANDOM",
+    "accounts": 9,
+    "transfers": 8,
+    "amount": 218932.26
+  },
+  {
+    "ring": "R-160",
+    "typology": "SCATTER-GATHER",
+    "accounts": 9,
+    "transfers": 14,
+    "amount": 209095.37
+  },
+  {
+    "ring": "R-161",
+    "typology": "STACK",
+    "accounts": 30,
+    "transfers": 20,
+    "amount": 208979.99
+  },
+  {
+    "ring": "R-162",
+    "typology": "BIPARTITE",
+    "accounts": 6,
+    "transfers": 3,
+    "amount": 204867.39
+  },
+  {
+    "ring": "R-163",
+    "typology": "GATHER-SCATTER",
+    "accounts": 4,
+    "transfers": 5,
+    "amount": 203701.08
+  },
+  {
+    "ring": "R-164",
+    "typology": "RANDOM",
+    "accounts": 12,
+    "transfers": 11,
+    "amount": 202297.59
+  },
+  {
+    "ring": "R-165",
+    "typology": "GATHER-SCATTER",
+    "accounts": 4,
+    "transfers": 5,
+    "amount": 198810.93
+  },
+  {
+    "ring": "R-166",
+    "typology": "BIPARTITE",
+    "accounts": 22,
+    "transfers": 11,
+    "amount": 195798.35
+  },
+  {
+    "ring": "R-167",
+    "typology": "SCATTER-GATHER",
+    "accounts": 11,
+    "transfers": 18,
+    "amount": 192402.03
+  },
+  {
+    "ring": "R-168",
+    "typology": "FAN-OUT",
+    "accounts": 14,
+    "transfers": 13,
+    "amount": 191171.44
+  },
+  {
+    "ring": "R-169",
+    "typology": "FAN-OUT",
+    "accounts": 10,
+    "transfers": 9,
+    "amount": 187280.61
+  },
+  {
+    "ring": "R-170",
+    "typology": "STACK",
+    "accounts": 24,
+    "transfers": 16,
+    "amount": 185769.56
+  },
+  {
+    "ring": "R-171",
+    "typology": "RANDOM",
+    "accounts": 9,
+    "transfers": 8,
+    "amount": 184831.14
+  },
+  {
+    "ring": "R-172",
+    "typology": "FAN-IN",
+    "accounts": 17,
+    "transfers": 16,
+    "amount": 181262.75
+  },
+  {
+    "ring": "R-173",
+    "typology": "FAN-IN",
+    "accounts": 4,
+    "transfers": 3,
+    "amount": 178361.83
+  },
+  {
+    "ring": "R-174",
+    "typology": "STACK",
+    "accounts": 24,
+    "transfers": 16,
+    "amount": 173459.57
+  },
+  {
+    "ring": "R-175",
+    "typology": "BIPARTITE",
+    "accounts": 10,
+    "transfers": 5,
+    "amount": 170610.79
+  },
+  {
+    "ring": "R-176",
+    "typology": "SCATTER-GATHER",
+    "accounts": 3,
+    "transfers": 4,
+    "amount": 169078.69
+  },
+  {
+    "ring": "R-177",
+    "typology": "GATHER-SCATTER",
+    "accounts": 12,
+    "transfers": 11,
+    "amount": 167274.97
+  },
+  {
+    "ring": "R-178",
+    "typology": "SCATTER-GATHER",
+    "accounts": 11,
+    "transfers": 18,
+    "amount": 166698.36
+  },
+  {
+    "ring": "R-179",
+    "typology": "CYCLE",
+    "accounts": 10,
+    "transfers": 10,
+    "amount": 159854.28
+  },
+  {
+    "ring": "R-180",
+    "typology": "FAN-IN",
+    "accounts": 14,
+    "transfers": 13,
+    "amount": 155256.9
+  },
+  {
+    "ring": "R-181",
+    "typology": "CYCLE",
+    "accounts": 12,
+    "transfers": 12,
+    "amount": 155139.05
+  },
+  {
+    "ring": "R-182",
+    "typology": "FAN-IN",
+    "accounts": 17,
+    "transfers": 16,
+    "amount": 147575.52
+  },
+  {
+    "ring": "R-183",
+    "typology": "GATHER-SCATTER",
+    "accounts": 3,
+    "transfers": 4,
+    "amount": 146701.93
+  },
+  {
+    "ring": "R-184",
+    "typology": "CYCLE",
+    "accounts": 10,
+    "transfers": 10,
+    "amount": 142639.77
+  },
+  {
+    "ring": "R-185",
+    "typology": "GATHER-SCATTER",
+    "accounts": 10,
+    "transfers": 9,
+    "amount": 139641.91
+  },
+  {
+    "ring": "R-186",
+    "typology": "STACK",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 137018.99
+  },
+  {
+    "ring": "R-187",
+    "typology": "FAN-IN",
+    "accounts": 14,
+    "transfers": 13,
+    "amount": 136412.32
+  },
+  {
+    "ring": "R-188",
+    "typology": "CYCLE",
+    "accounts": 3,
+    "transfers": 3,
+    "amount": 135054.44
+  },
+  {
+    "ring": "R-189",
+    "typology": "STACK",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 132691.1
+  },
+  {
+    "ring": "R-190",
+    "typology": "GATHER-SCATTER",
+    "accounts": 14,
+    "transfers": 13,
+    "amount": 132484.92
+  },
+  {
+    "ring": "R-191",
+    "typology": "GATHER-SCATTER",
+    "accounts": 3,
+    "transfers": 4,
+    "amount": 130045.15
+  },
+  {
+    "ring": "R-192",
+    "typology": "STACK",
+    "accounts": 4,
+    "transfers": 4,
+    "amount": 129819.67
+  },
+  {
+    "ring": "R-193",
+    "typology": "RANDOM",
+    "accounts": 5,
+    "transfers": 4,
+    "amount": 129814.99
+  },
+  {
+    "ring": "R-194",
+    "typology": "FAN-OUT",
+    "accounts": 4,
+    "transfers": 3,
+    "amount": 129501.34
+  },
+  {
+    "ring": "R-195",
+    "typology": "CYCLE",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 129057.68
+  },
+  {
+    "ring": "R-196",
+    "typology": "FAN-IN",
+    "accounts": 14,
+    "transfers": 13,
+    "amount": 127878.13
+  },
+  {
+    "ring": "R-197",
+    "typology": "GATHER-SCATTER",
+    "accounts": 18,
+    "transfers": 17,
+    "amount": 127050.4
+  },
+  {
+    "ring": "R-198",
+    "typology": "FAN-IN",
+    "accounts": 16,
+    "transfers": 15,
+    "amount": 125815.07
+  },
+  {
+    "ring": "R-199",
+    "typology": "SCATTER-GATHER",
+    "accounts": 4,
+    "transfers": 4,
+    "amount": 125611.01
+  },
+  {
+    "ring": "R-200",
+    "typology": "CYCLE",
+    "accounts": 7,
+    "transfers": 7,
+    "amount": 123176.11
+  },
+  {
+    "ring": "R-201",
+    "typology": "FAN-IN",
+    "accounts": 4,
+    "transfers": 3,
+    "amount": 119978.08
+  },
+  {
+    "ring": "R-202",
+    "typology": "FAN-OUT",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 119946.8
+  },
+  {
+    "ring": "R-203",
+    "typology": "BIPARTITE",
+    "accounts": 8,
+    "transfers": 4,
+    "amount": 117963.58
+  },
+  {
+    "ring": "R-204",
+    "typology": "CYCLE",
+    "accounts": 8,
+    "transfers": 8,
+    "amount": 117333.9
+  },
+  {
+    "ring": "R-205",
+    "typology": "SCATTER-GATHER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 115395.43
+  },
+  {
+    "ring": "R-206",
+    "typology": "CYCLE",
+    "accounts": 3,
+    "transfers": 3,
+    "amount": 110070.26
+  },
+  {
+    "ring": "R-207",
+    "typology": "BIPARTITE",
+    "accounts": 26,
+    "transfers": 13,
+    "amount": 108659.69
+  },
+  {
+    "ring": "R-208",
+    "typology": "FAN-IN",
+    "accounts": 4,
+    "transfers": 3,
+    "amount": 107883.24
+  },
+  {
+    "ring": "R-209",
+    "typology": "STACK",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 106686.26
+  },
+  {
+    "ring": "R-210",
+    "typology": "FAN-IN",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 106189.32
+  },
+  {
+    "ring": "R-211",
+    "typology": "RANDOM",
+    "accounts": 9,
+    "transfers": 8,
+    "amount": 105772.64
+  },
+  {
+    "ring": "R-212",
+    "typology": "SCATTER-GATHER",
+    "accounts": 8,
+    "transfers": 12,
+    "amount": 105008.2
+  },
+  {
+    "ring": "R-213",
+    "typology": "SCATTER-GATHER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 104258.38
+  },
+  {
+    "ring": "R-214",
+    "typology": "CYCLE",
+    "accounts": 3,
+    "transfers": 3,
+    "amount": 104168.96
+  },
+  {
+    "ring": "R-215",
+    "typology": "FAN-IN",
+    "accounts": 11,
+    "transfers": 10,
+    "amount": 104014.03
+  },
+  {
+    "ring": "R-216",
+    "typology": "RANDOM",
+    "accounts": 7,
+    "transfers": 6,
+    "amount": 103132.6
+  },
+  {
+    "ring": "R-217",
+    "typology": "FAN-IN",
+    "accounts": 12,
+    "transfers": 11,
+    "amount": 98700.44
+  },
+  {
+    "ring": "R-218",
+    "typology": "CYCLE",
+    "accounts": 11,
+    "transfers": 11,
+    "amount": 96078.12
+  },
+  {
+    "ring": "R-219",
+    "typology": "SCATTER-GATHER",
+    "accounts": 9,
+    "transfers": 14,
+    "amount": 95988.85
+  },
+  {
+    "ring": "R-220",
+    "typology": "FAN-OUT",
+    "accounts": 11,
+    "transfers": 10,
+    "amount": 92385.64
+  },
+  {
+    "ring": "R-221",
+    "typology": "FAN-IN",
+    "accounts": 11,
+    "transfers": 10,
+    "amount": 91287.54
+  },
+  {
+    "ring": "R-222",
+    "typology": "FAN-IN",
+    "accounts": 14,
+    "transfers": 13,
+    "amount": 90923.25
+  },
+  {
+    "ring": "R-223",
+    "typology": "RANDOM",
+    "accounts": 9,
+    "transfers": 8,
+    "amount": 90721.27
+  },
+  {
+    "ring": "R-224",
+    "typology": "SCATTER-GATHER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 89863.95
+  },
+  {
+    "ring": "R-225",
+    "typology": "STACK",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 89101.77
+  },
+  {
+    "ring": "R-226",
+    "typology": "FAN-IN",
+    "accounts": 14,
+    "transfers": 13,
+    "amount": 88700.37
+  },
+  {
+    "ring": "R-227",
+    "typology": "FAN-IN",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 85523.96
+  },
+  {
+    "ring": "R-228",
+    "typology": "GATHER-SCATTER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 84782.03
+  },
+  {
+    "ring": "R-229",
+    "typology": "STACK",
+    "accounts": 21,
+    "transfers": 14,
+    "amount": 83504.41
+  },
+  {
+    "ring": "R-230",
+    "typology": "FAN-OUT",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 83491.66
+  },
+  {
+    "ring": "R-231",
+    "typology": "BIPARTITE",
+    "accounts": 8,
+    "transfers": 4,
+    "amount": 83126.28
+  },
+  {
+    "ring": "R-232",
+    "typology": "RANDOM",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 79986.12
+  },
+  {
+    "ring": "R-233",
+    "typology": "STACK",
+    "accounts": 16,
+    "transfers": 10,
+    "amount": 79294.74
+  },
+  {
+    "ring": "R-234",
+    "typology": "RANDOM",
+    "accounts": 4,
+    "transfers": 3,
+    "amount": 76706.21
+  },
+  {
+    "ring": "R-235",
+    "typology": "FAN-OUT",
+    "accounts": 10,
+    "transfers": 9,
+    "amount": 75495.77
+  },
+  {
+    "ring": "R-236",
+    "typology": "SCATTER-GATHER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 74855.45
+  },
+  {
+    "ring": "R-237",
+    "typology": "FAN-OUT",
+    "accounts": 5,
+    "transfers": 4,
+    "amount": 73320.14
+  },
+  {
+    "ring": "R-238",
+    "typology": "CYCLE",
+    "accounts": 5,
+    "transfers": 5,
+    "amount": 72750.75
+  },
+  {
+    "ring": "R-239",
+    "typology": "FAN-IN",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 71496.43
+  },
+  {
+    "ring": "R-240",
+    "typology": "FAN-OUT",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 70852.85
+  },
+  {
+    "ring": "R-241",
+    "typology": "FAN-IN",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 70400.86
+  },
+  {
+    "ring": "R-242",
+    "typology": "FAN-OUT",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 70077.51
+  },
+  {
+    "ring": "R-243",
+    "typology": "FAN-OUT",
+    "accounts": 11,
+    "transfers": 10,
+    "amount": 68637.67
+  },
+  {
+    "ring": "R-244",
+    "typology": "STACK",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 65209.89
+  },
+  {
+    "ring": "R-245",
+    "typology": "FAN-OUT",
+    "accounts": 8,
+    "transfers": 7,
+    "amount": 65035.95
+  },
+  {
+    "ring": "R-246",
+    "typology": "FAN-IN",
+    "accounts": 9,
+    "transfers": 8,
+    "amount": 61854.7
+  },
+  {
+    "ring": "R-247",
+    "typology": "STACK",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 61704.79
+  },
+  {
+    "ring": "R-248",
+    "typology": "CYCLE",
+    "accounts": 4,
+    "transfers": 4,
+    "amount": 60370.02
+  },
+  {
+    "ring": "R-249",
+    "typology": "SCATTER-GATHER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 59027.74
+  },
+  {
+    "ring": "R-250",
+    "typology": "CYCLE",
+    "accounts": 4,
+    "transfers": 4,
+    "amount": 58814.46
+  },
+  {
+    "ring": "R-251",
+    "typology": "STACK",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 58591.73
+  },
+  {
+    "ring": "R-252",
+    "typology": "RANDOM",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 58463.59
+  },
+  {
+    "ring": "R-253",
+    "typology": "FAN-OUT",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 58463.59
+  },
+  {
+    "ring": "R-254",
+    "typology": "CYCLE",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 58324.07
+  },
+  {
+    "ring": "R-255",
+    "typology": "RANDOM",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 56960.72
+  },
+  {
+    "ring": "R-256",
+    "typology": "BIPARTITE",
+    "accounts": 16,
+    "transfers": 8,
+    "amount": 56437.9
+  },
+  {
+    "ring": "R-257",
+    "typology": "FAN-IN",
+    "accounts": 7,
+    "transfers": 6,
+    "amount": 56168.98
+  },
+  {
+    "ring": "R-258",
+    "typology": "CYCLE",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 55672.75
+  },
+  {
+    "ring": "R-259",
+    "typology": "GATHER-SCATTER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 54288.96
+  },
+  {
+    "ring": "R-260",
+    "typology": "RANDOM",
+    "accounts": 4,
+    "transfers": 3,
+    "amount": 53718.33
+  },
+  {
+    "ring": "R-261",
+    "typology": "BIPARTITE",
+    "accounts": 10,
+    "transfers": 5,
+    "amount": 52851.39
+  },
+  {
+    "ring": "R-262",
+    "typology": "FAN-OUT",
+    "accounts": 5,
+    "transfers": 4,
+    "amount": 52779.51
+  },
+  {
+    "ring": "R-263",
+    "typology": "RANDOM",
+    "accounts": 11,
+    "transfers": 10,
+    "amount": 52578.16
+  },
+  {
+    "ring": "R-264",
+    "typology": "SCATTER-GATHER",
+    "accounts": 5,
+    "transfers": 6,
+    "amount": 52478.3
+  },
+  {
+    "ring": "R-265",
+    "typology": "CYCLE",
+    "accounts": 3,
+    "transfers": 3,
+    "amount": 52193.71
+  },
+  {
+    "ring": "R-266",
+    "typology": "CYCLE",
+    "accounts": 10,
+    "transfers": 10,
+    "amount": 51709.74
+  },
+  {
+    "ring": "R-267",
+    "typology": "FAN-IN",
+    "accounts": 11,
+    "transfers": 10,
+    "amount": 51373.74
+  },
+  {
+    "ring": "R-268",
+    "typology": "CYCLE",
+    "accounts": 3,
+    "transfers": 3,
+    "amount": 48561.63
+  },
+  {
+    "ring": "R-269",
+    "typology": "FAN-OUT",
+    "accounts": 8,
+    "transfers": 7,
+    "amount": 48281.62
+  },
+  {
+    "ring": "R-270",
+    "typology": "RANDOM",
+    "accounts": 7,
+    "transfers": 6,
+    "amount": 48209.55
+  },
+  {
+    "ring": "R-271",
+    "typology": "CYCLE",
+    "accounts": 8,
+    "transfers": 8,
+    "amount": 47864.55
+  },
+  {
+    "ring": "R-272",
+    "typology": "CYCLE",
+    "accounts": 4,
+    "transfers": 4,
+    "amount": 47771.31
+  },
+  {
+    "ring": "R-273",
+    "typology": "BIPARTITE",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 47102.53
+  },
+  {
+    "ring": "R-274",
+    "typology": "FAN-OUT",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 46426.59
+  },
+  {
+    "ring": "R-275",
+    "typology": "SCATTER-GATHER",
+    "accounts": 5,
+    "transfers": 6,
+    "amount": 46389.62
+  },
+  {
+    "ring": "R-276",
+    "typology": "FAN-IN",
+    "accounts": 6,
+    "transfers": 5,
+    "amount": 46124.04
+  },
+  {
+    "ring": "R-277",
+    "typology": "FAN-IN",
+    "accounts": 7,
+    "transfers": 6,
+    "amount": 42989.94
+  },
+  {
+    "ring": "R-278",
+    "typology": "BIPARTITE",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 42579.74
+  },
+  {
+    "ring": "R-279",
+    "typology": "RANDOM",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 41927.21
+  },
+  {
+    "ring": "R-280",
+    "typology": "CYCLE",
+    "accounts": 7,
+    "transfers": 7,
+    "amount": 40871.5
+  },
+  {
+    "ring": "R-281",
+    "typology": "BIPARTITE",
+    "accounts": 8,
+    "transfers": 4,
+    "amount": 40712.24
+  },
+  {
+    "ring": "R-282",
+    "typology": "RANDOM",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 39834.41
+  },
+  {
+    "ring": "R-283",
+    "typology": "GATHER-SCATTER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 38737.38
+  },
+  {
+    "ring": "R-284",
+    "typology": "CYCLE",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 38675.31
+  },
+  {
+    "ring": "R-285",
+    "typology": "FAN-IN",
+    "accounts": 4,
+    "transfers": 3,
+    "amount": 38631.75
+  },
+  {
+    "ring": "R-286",
+    "typology": "FAN-IN",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 37337.85
+  },
+  {
+    "ring": "R-287",
+    "typology": "BIPARTITE",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 36946.4
+  },
+  {
+    "ring": "R-288",
+    "typology": "FAN-IN",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 36537.53
+  },
+  {
+    "ring": "R-289",
+    "typology": "RANDOM",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 36386.72
+  },
+  {
+    "ring": "R-290",
+    "typology": "FAN-OUT",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 32736.73
+  },
+  {
+    "ring": "R-291",
+    "typology": "SCATTER-GATHER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 32081.26
+  },
+  {
+    "ring": "R-292",
+    "typology": "FAN-IN",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 32023.95
+  },
+  {
+    "ring": "R-293",
+    "typology": "BIPARTITE",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 31405.92
+  },
+  {
+    "ring": "R-294",
+    "typology": "CYCLE",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 30446.5
+  },
+  {
+    "ring": "R-295",
+    "typology": "STACK",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 29822.89
+  },
+  {
+    "ring": "R-296",
+    "typology": "CYCLE",
+    "accounts": 8,
+    "transfers": 8,
+    "amount": 29215.11
+  },
+  {
+    "ring": "R-297",
+    "typology": "CYCLE",
+    "accounts": 4,
+    "transfers": 4,
+    "amount": 28956.54
+  },
+  {
+    "ring": "R-298",
+    "typology": "GATHER-SCATTER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 28557.42
+  },
+  {
+    "ring": "R-299",
+    "typology": "RANDOM",
+    "accounts": 10,
+    "transfers": 9,
+    "amount": 28456.37
+  },
+  {
+    "ring": "R-300",
+    "typology": "CYCLE",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 27459.92
+  },
+  {
+    "ring": "R-301",
+    "typology": "CYCLE",
+    "accounts": 11,
+    "transfers": 11,
+    "amount": 26866.05
+  },
+  {
+    "ring": "R-302",
+    "typology": "RANDOM",
+    "accounts": 6,
+    "transfers": 5,
+    "amount": 26453.96
+  },
+  {
+    "ring": "R-303",
+    "typology": "FAN-OUT",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 24910.82
+  },
+  {
+    "ring": "R-304",
+    "typology": "RANDOM",
+    "accounts": 9,
+    "transfers": 8,
+    "amount": 24677.81
+  },
+  {
+    "ring": "R-305",
+    "typology": "CYCLE",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 24514.52
+  },
+  {
+    "ring": "R-306",
+    "typology": "CYCLE",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 24319.06
+  },
+  {
+    "ring": "R-307",
+    "typology": "SCATTER-GATHER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 23562.27
+  },
+  {
+    "ring": "R-308",
+    "typology": "BIPARTITE",
+    "accounts": 6,
+    "transfers": 3,
+    "amount": 23422.42
+  },
+  {
+    "ring": "R-309",
+    "typology": "STACK",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 22287.33
+  },
+  {
+    "ring": "R-310",
+    "typology": "BIPARTITE",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 21981.98
+  },
+  {
+    "ring": "R-311",
+    "typology": "FAN-IN",
+    "accounts": 4,
+    "transfers": 3,
+    "amount": 21879.88
+  },
+  {
+    "ring": "R-312",
+    "typology": "RANDOM",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 21596.99
+  },
+  {
+    "ring": "R-313",
+    "typology": "GATHER-SCATTER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 20311.57
+  },
+  {
+    "ring": "R-314",
+    "typology": "SCATTER-GATHER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 20115.66
+  },
+  {
+    "ring": "R-315",
+    "typology": "BIPARTITE",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 20085.71
+  },
+  {
+    "ring": "R-316",
+    "typology": "FAN-IN",
+    "accounts": 6,
+    "transfers": 5,
+    "amount": 19996.3
+  },
+  {
+    "ring": "R-317",
+    "typology": "SCATTER-GATHER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 19512.41
+  },
+  {
+    "ring": "R-318",
+    "typology": "RANDOM",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 19078.01
+  },
+  {
+    "ring": "R-319",
+    "typology": "BIPARTITE",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 17973.58
+  },
+  {
+    "ring": "R-320",
+    "typology": "BIPARTITE",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 17973.58
+  },
+  {
+    "ring": "R-321",
+    "typology": "RANDOM",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 17826.05
+  },
+  {
+    "ring": "R-322",
+    "typology": "CYCLE",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 17704.11
+  },
+  {
+    "ring": "R-323",
+    "typology": "FAN-OUT",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 17579.07
+  },
+  {
+    "ring": "R-324",
+    "typology": "CYCLE",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 17292.04
+  },
+  {
+    "ring": "R-325",
+    "typology": "CYCLE",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 17194.7
+  },
+  {
+    "ring": "R-326",
+    "typology": "BIPARTITE",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 16946.0
+  },
+  {
+    "ring": "R-327",
+    "typology": "RANDOM",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 16583.43
+  },
+  {
+    "ring": "R-328",
+    "typology": "BIPARTITE",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 16375.47
+  },
+  {
+    "ring": "R-329",
+    "typology": "BIPARTITE",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 16200.03
+  },
+  {
+    "ring": "R-330",
+    "typology": "FAN-OUT",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 15536.84
+  },
+  {
+    "ring": "R-331",
+    "typology": "BIPARTITE",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 15224.13
+  },
+  {
+    "ring": "R-332",
+    "typology": "BIPARTITE",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 14840.19
+  },
+  {
+    "ring": "R-333",
+    "typology": "RANDOM",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 14796.43
+  },
+  {
+    "ring": "R-334",
+    "typology": "RANDOM",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 14744.79
+  },
+  {
+    "ring": "R-335",
+    "typology": "BIPARTITE",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 13867.38
+  },
+  {
+    "ring": "R-336",
+    "typology": "GATHER-SCATTER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 13857.35
+  },
+  {
+    "ring": "R-337",
+    "typology": "RANDOM",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 13335.95
+  },
+  {
+    "ring": "R-338",
+    "typology": "GATHER-SCATTER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 13176.34
+  },
+  {
+    "ring": "R-339",
+    "typology": "CYCLE",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 12884.86
+  },
+  {
+    "ring": "R-340",
+    "typology": "FAN-OUT",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 12592.29
+  },
+  {
+    "ring": "R-341",
+    "typology": "STACK",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 12526.05
+  },
+  {
+    "ring": "R-342",
+    "typology": "FAN-OUT",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 12260.49
+  },
+  {
+    "ring": "R-343",
+    "typology": "GATHER-SCATTER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 10859.28
+  },
+  {
+    "ring": "R-344",
+    "typology": "STACK",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 8819.19
+  },
+  {
+    "ring": "R-345",
+    "typology": "RANDOM",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 8772.71
+  },
+  {
+    "ring": "R-346",
+    "typology": "RANDOM",
+    "accounts": 6,
+    "transfers": 5,
+    "amount": 8358.26
+  },
+  {
+    "ring": "R-347",
+    "typology": "CYCLE",
+    "accounts": 3,
+    "transfers": 3,
+    "amount": 8126.79
+  },
+  {
+    "ring": "R-348",
+    "typology": "FAN-OUT",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 8092.93
+  },
+  {
+    "ring": "R-349",
+    "typology": "STACK",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 7921.01
+  },
+  {
+    "ring": "R-350",
+    "typology": "RANDOM",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 7075.22
+  },
+  {
+    "ring": "R-351",
+    "typology": "CYCLE",
+    "accounts": 4,
+    "transfers": 4,
+    "amount": 6731.15
+  },
+  {
+    "ring": "R-352",
+    "typology": "SCATTER-GATHER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 6511.08
+  },
+  {
+    "ring": "R-353",
+    "typology": "FAN-OUT",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 6149.56
+  },
+  {
+    "ring": "R-354",
+    "typology": "FAN-IN",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 5379.94
+  },
+  {
+    "ring": "R-355",
+    "typology": "BIPARTITE",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 5201.94
+  },
+  {
+    "ring": "R-356",
+    "typology": "BIPARTITE",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 5192.57
+  },
+  {
+    "ring": "R-357",
+    "typology": "RANDOM",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 3625.08
+  },
+  {
+    "ring": "R-358",
+    "typology": "STACK",
+    "accounts": 3,
+    "transfers": 2,
+    "amount": 3564.64
+  },
+  {
+    "ring": "R-359",
+    "typology": "CYCLE",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 3198.23
+  },
+  {
+    "ring": "R-360",
+    "typology": "STACK",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 3171.52
+  },
+  {
+    "ring": "R-361",
+    "typology": "CYCLE",
+    "accounts": 4,
+    "transfers": 4,
+    "amount": 2836.68
+  },
+  {
+    "ring": "R-362",
+    "typology": "STACK",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 2800.96
+  },
+  {
+    "ring": "R-363",
+    "typology": "SCATTER-GATHER",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 2708.85
+  },
+  {
+    "ring": "R-364",
+    "typology": "RANDOM",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 1652.73
+  },
+  {
+    "ring": "R-365",
+    "typology": "BIPARTITE",
+    "accounts": 4,
+    "transfers": 2,
+    "amount": 1628.98
+  },
+  {
+    "ring": "R-366",
+    "typology": "FAN-IN",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 1549.19
+  },
+  {
+    "ring": "R-367",
+    "typology": "BIPARTITE",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 1068.33
+  },
+  {
+    "ring": "R-368",
+    "typology": "BIPARTITE",
+    "accounts": 2,
+    "transfers": 1,
+    "amount": 946.84
+  },
+  {
+    "ring": "R-369",
+    "typology": "CYCLE",
+    "accounts": 3,
+    "transfers": 3,
+    "amount": 388.39
+  },
+  {
+    "ring": "R-370",
+    "typology": "CYCLE",
+    "accounts": 2,
+    "transfers": 2,
+    "amount": 369.69
+  }
+]

@@ -357,3 +357,36 @@ The Control Tower user interface is divided into dedicated forensic modules acce
   <b>MuleTrace — Because every fraudster leaves a trace in the graph.</b><br/>
   <i>Engineered for TECHFORGE 2026</i>
 </div>
+
+---
+
+## 🧭 10. Analyst console (branch `mule-trace-ui-rebuild`)
+
+The screens below were added on top of the existing platform. They read the same models and the same data; the GNN and its reported results are unchanged.
+
+| Screen | What it does |
+| --- | --- |
+| `/queue` | The alert queue. Every scored account, highest risk first, filterable by block / review / ring, keyboard driven (`j` `k`, `Enter`, `?`). Opens a case. |
+| `/case/[account]` | The case file. Verdict, confidence, money traced, money still recoverable, each check that ran with what it found, a plain-language summary and the audit trail. |
+| `/flow` | Where the money went. The 2D network, the recommended freeze, three freeze strategies priced in money kept, and the accounts still holding money. |
+| `/datasets` | The sample network and the public IBM AML HI-Small dataset side by side, with a labelled selector, each one's source and licence, and figures recomputed from the raw file. |
+| `/mulehunter` | What RBI publishes about MuleHunter.ai with citations, what is login-gated and therefore not reproduced, and our own future-window evaluation against a rule baseline. |
+
+Every screen is checked as a rendered screenshot at 1366×768. Where a figure comes from the sample network it says so on screen; nothing sample is presented as live.
+
+### Public dataset
+
+[IBM Transactions for Anti-Money Laundering](https://huggingface.co/datasets/OsamaMIT/IBM-AML-HI), HI-Small release, licence [CDLA-Sharing-1.0](https://cdla.dev/sharing-1-0/). The raw files are not committed. To rebuild the derived tables:
+
+```bash
+python ai-engine/prepare_public_dataset.py   # dataset facts, top accounts, rings
+python ai-engine/mulehunter_method.py        # future-window evaluation
+```
+
+`prepare_public_dataset.py` streams 5,078,345 transfers and recomputes: 515,088 accounts, 5,177 laundering transfers (0.1019%), 6,357 laundering-linked accounts (1.2342%), and 370 injected laundering attempts across eight typologies.
+
+### MuleHunter.ai method
+
+RBIH's public documentation names the process (label dates and offsets, a training window, a test split that mimics the future, class imbalance, threshold setting, pre- and post-scoring rules, drift monitoring, value recall) but keeps the detailed chapters behind a login. Nothing in this repository reproduces or guesses those internals. What `mulehunter_method.py` does instead is the published shape, on public data: features from 1–7 Sep 2022, labels from 8–10 Sep 2022, a class-weighted logistic regression, and a fixed rule baseline, both scored at a 1% alert budget.
+
+Recomputed result at that budget: precision 1.69% against a 0.59% base rate (2.9× lift), recall 2.86%, value recall 0.33%; the rule baseline gets 1.41% precision, 2.39% recall and 0.376% value recall. Absolute numbers are low because seven days of history is thin and the data is public and synthetic.

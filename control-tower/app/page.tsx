@@ -48,7 +48,7 @@ export default function Page() {
           {/* Right side content */}
           <div className="flex flex-col justify-center items-center gap-4">
             <div className="border w-full max-w-md flex flex-col gap-3 p-5 border-gray-900 rounded-2xl text-xs bg-[#0A0A0A]">
-              <h1 className="text-xs font-bold">Live Fraud Activity</h1>
+              <h1 className="text-xs font-bold">Sample alerts <span className="ml-1 rounded border border-gray-700 px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-gray-500">illustrative</span></h1>
               <TransactionCard nodeId={1024} risk="HIGH" amount={68000} />
               <TransactionCard nodeId={1871} risk="MEDIUM" amount={41500} />
               <TransactionCard nodeId={449} risk="LOW" amount={2300} />
