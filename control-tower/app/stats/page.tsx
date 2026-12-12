@@ -88,6 +88,13 @@ export default function StatsPage() {
 
       <Navbar />
 
+      {error && (
+        <div className="bg-[#E9A23B]/10 border-b border-[#E9A23B]/30 px-6 py-2.5 text-xs font-mono text-[#E9C46A]">
+          <strong>Sample data.</strong> The backend at {apiBaseUrl} did not answer, so every figure on this page is an
+          illustrative placeholder, not a production measurement.
+        </div>
+      )}
+
       {/* Consolidation banner */}
       <div className="bg-[#CAFF33]/10 border-b border-[#CAFF33]/25 px-6 py-2.5 flex items-center justify-between text-xs font-mono">
         <span className="text-white/80">
@@ -110,21 +117,21 @@ export default function StatsPage() {
             label="Throughput" 
             value={Number(stats.throughputTps).toLocaleString()} 
             unit="TPS" 
-            subValue="+12% vs last hour" 
+            subValue={error ? "sample figure" : "+12% vs last hour"} 
           />
           <StatCard 
             icon={<Gauge className="text-[#CAFF33] w-5 h-5" />} 
             label="Avg Detection Latency" 
             value={stats.avgDetectionLatencyMs} 
             unit="ms" 
-            subValue="Real-time Interception" 
+            subValue={error ? "sample figure" : "Real-time Interception"} 
           />
           <StatCard 
             icon={<ShieldAlert className="text-red-500 w-5 h-5" />} 
             label="Mule Accounts Blocked" 
             value={Number(stats.muleAccountsBlocked).toLocaleString()} 
             unit="Total" 
-            subValue={`${stats.muleAccountsBlockedToday} today`}  
+            subValue={error ? "sample figure" : `${stats.muleAccountsBlockedToday} today`}  
           />
 
           <StatCard 

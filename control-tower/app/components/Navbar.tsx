@@ -91,41 +91,31 @@ const Navbar = () => {
 
 const NavContent = ({ session, onLinkClick }: { session: any, onLinkClick?: () => void }) => (
   <>
-    <Link href="/"  onClick={onLinkClick} className="hover:text-[#CAFF33] transition-colors">
+    <Link href="/" onClick={onLinkClick} className="hover:text-[#CAFF33] transition-colors">
       Home
     </Link>
 
-    <Link href="/demo" onClick={onLinkClick} className="hover:text-[#CAFF33] transition-colors">
-      Demo
-    </Link>
-
-    <Link href="/dashboard"  onClick={onLinkClick} className="hover:text-[#CAFF33] transition-colors">
-      Dashboard
-    </Link>
-
-    <Link href="/dashboard?tab=recovery" onClick={onLinkClick} className="hover:text-[#CAFF33] transition-colors flex items-center gap-1.5">
-      <span className="w-1.5 h-1.5 rounded-full bg-[#CAFF33] animate-pulse" />
-      Recovery
-    </Link>
-
-    <Link href="/dashboard?tab=investigation" onClick={onLinkClick} className="hover:text-[#CAFF33] transition-colors flex items-center gap-1.5 font-bold text-white">
+    <Link href="/queue" onClick={onLinkClick} className="hover:text-[#CAFF33] transition-colors flex items-center gap-1.5 font-bold text-white">
       <span className="w-1.5 h-1.5 rounded-full bg-[#CAFF33]" />
-      AI Investigation
+      Queue
     </Link>
 
-    <Link href="/network" target="_blank" rel="noopener noreferrer" onClick={onLinkClick} className="hover:text-[#CAFF33] transition-colors">
+    <Link href="/network" onClick={onLinkClick} className="hover:text-[#CAFF33] transition-colors">
       Network
     </Link>
 
-    <Link href="/dashboard?tab=metrics" onClick={onLinkClick} className="hover:text-[#CAFF33] transition-colors">
-      Metrics & Benchmarks
+    <Link href="/flow" onClick={onLinkClick} className="hover:text-[#CAFF33] transition-colors">
+      Money flow
     </Link>
 
-    <Link href="/service" onClick={onLinkClick} className="hover:text-[#CAFF33] transition-colors">
-      Request Service
+    <Link href="/dashboard" onClick={onLinkClick} className="hover:text-[#CAFF33] transition-colors">
+      Models
     </Link>
 
-    
+    <Link href="/demo" onClick={onLinkClick} className="hover:text-[#CAFF33] transition-colors">
+      Payment demo
+    </Link>
+
     {session?.user?.role === "admin" && (
       <Link 
         href="/admin"
