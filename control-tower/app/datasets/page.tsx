@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import ConsoleShell from "../components/console/ConsoleShell";
+import { InlineDetail } from "../components/console/ScreenIntro";
 import { Chip, DecisionBadge, EmptyState, Help, PrimaryButton, RiskScore } from "../components/console/ui";
 
 type SampleDataset = {
@@ -280,10 +281,12 @@ export default function DatasetsPage() {
                       <p className="mt-1 text-[13px] text-[#8A929E]">Every member at review or above.</p>
                     </div>
                   </div>
-                  <p className="mt-3 text-[13px] leading-relaxed text-[#8A929E]">
-                    Read this as a structural baseline, not a model result. The score is{" "}
-                    <span className="font-mono text-[12px] text-[#C6CCD6]">{ibm.score.formula}</span>.{" "}
-                    {ibm.score.note}
+                  <p className="mt-3 flex flex-wrap items-center gap-2 text-[13px] leading-relaxed text-[#8A929E]">
+                    <span>A structural baseline, not a model result.</span>
+                    <InlineDetail label="Formula and caveat">
+                      The score is <span className="font-mono text-[12px] text-[#C6CCD6]">{ibm.score.formula}</span>.{" "}
+                      {ibm.score.note}
+                    </InlineDetail>
                   </p>
                 </section>
 
@@ -296,9 +299,12 @@ export default function DatasetsPage() {
                       <Provenance label="Upstream" value={ibm.dataset.upstream} />
                       <Provenance label="Type" value={ibm.dataset.kind} />
                     </div>
-                    <p className="mt-3 text-[13px] leading-relaxed text-[#8A929E]">
-                      The files are not committed to this repository. `ai-engine/prepare_public_dataset.py` reads them
-                      and writes the tables this screen shows, so every number here is counted from the raw file.
+                    <p className="mt-3 flex flex-wrap items-center gap-2 text-[13px] leading-relaxed text-[#8A929E]">
+                      <span>Counted from the raw file, not typed in by hand.</span>
+                      <InlineDetail label="How">
+                        The files are not committed to this repository. `ai-engine/prepare_public_dataset.py` reads them
+                        and writes the tables this screen shows, so every number here is counted from the raw file.
+                      </InlineDetail>
                     </p>
                   </div>
 

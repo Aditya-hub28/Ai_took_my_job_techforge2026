@@ -14,6 +14,7 @@ import {
   PrimaryButton,
 } from "../../components/console/ui";
 import { inr, type CaseRecord } from "../../lib/mule";
+import { InlineDetail, ScreenIntro } from "../../components/console/ScreenIntro";
 
 type Decision = "CONFIRMED" | "CLEARED" | "ESCALATED";
 
@@ -188,6 +189,18 @@ export default function CasePage() {
                 } checks ran in ${(totalMs / 1000).toFixed(2)}s`
               : "Running the checks for this account…"}
           </p>
+          <ScreenIntro
+            line="Read the verdict and the first three evidence lines. Everything below them is the paper trail for that decision."
+            more={
+              <>
+                Verdict and confidence come from the score. Evidence is what the checks found, one line each, worst
+                first. Indicators on the right answer six fixed questions, and say when the evidence does not answer one.
+                What this means and what to do next are the short read for a manager. Plain summary is one paragraph you
+                can paste into a note, and the audit trail is what gets written when you press a decision button.
+              </>
+            }
+            moreLabel="How to read this page"
+          />
         </div>
         <div className="ml-auto flex flex-wrap items-center gap-2">
           <PrimaryButton onClick={() => setPending("CONFIRMED")} disabled={!data}>
@@ -231,7 +244,9 @@ export default function CasePage() {
                   <a href={datasetInfo.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
                     source files
                   </a>
-                  ). {datasetInfo.scoreNote} The last evidence line is the dataset&apos;s own label.
+                  ).{" "}
+                  <InlineDetail label="What this score is">{datasetInfo.scoreNote}</InlineDetail>{" "}
+                  The last evidence line is the dataset&apos;s own label.
                 </p>
               )}
               <div className="mx-5 mt-3 rounded-lg border border-[#3A2226] bg-gradient-to-b from-[#1A1114] to-[#12100F] px-4 py-3">
