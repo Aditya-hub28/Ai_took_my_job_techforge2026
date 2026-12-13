@@ -1,9 +1,60 @@
-# 🛡️ MuleTrace — Real-Time Money Mule & Financial Fraud Intelligence Platform
+# MuleTrace
 
-> **TECHFORGE 2026 — FINAL SUBMISSION**  
-> **Stopping coordinated money mule networks and layered illicit flows before cash-out.**
+An analyst console for catching money-mule accounts: it ranks accounts, shows why each one was flagged, and records the decision so it can be defended later. Built for TECHFORGE 2026 on public data.
+
+**New here? Open the app and go to `/start`.** It is four steps, about ten minutes, and it ends with you closing a case.
 
 ---
+
+## Start here
+
+The app is the product. Documentation sits underneath it, not in front of it.
+
+```bash
+cd control-tower
+npm install
+npm run build
+npm start          # http://localhost:3000/start
+```
+
+Then, in order:
+
+| Step | Screen | What you see |
+| --- | --- | --- |
+| 1 | `/queue?d=ibm` | Every account the score rates risky, worst first, with the reason on each row |
+| 2 | `/case/0121_8000E1590?d=ibm` | Why one account was flagged, and the 14 accounts in the same laundering attempt |
+| 3 | `/flow?account=10004_visa_debit` | Where the money went, and which freeze keeps the most of it |
+| 4 | `/datasets` | Both datasets, their licences and sources, and how the score really does on each |
+
+The same four steps are on the `/start` screen in the app, so a judge never has to be told where to click.
+
+## What is real, and what is not
+
+- **Public dataset (IBM AML HI-Small, CDLA-Sharing-1.0):** every number on those screens is counted from the dataset's own files. Licence and source are on `/datasets`.
+- **Sample network:** the teaching network this repo's model is trained on. Its screens carry a SAMPLE DATA badge, because no database or scoring service runs in a fresh checkout.
+- **Missing services:** when a service does not answer, the screen says so in a sentence and the bar reads *unreachable*. It never shows a zero as if it were a measurement.
+- **MuleHunter method:** indicator lists and thresholds are ours, not RBI's. The RBIH detail chapters are behind a login, so nothing there is copied or guessed. Sources and measured numbers are on `/mulehunter`.
+- **The model is not perfect:** precision at the 1% alert budget is 1.688% against a 0.5904% base rate. It is shown next to a plain rule baseline rather than hidden.
+
+## Where everything lives
+
+| Path | What it is |
+| --- | --- |
+| `control-tower/` | The Next.js app: the console, the API routes, the screens above |
+| `ai-engine/` | Models, and `prepare_public_dataset.py`, which turns the raw public files into the tables the app reads |
+| `shared-data/` | The prepared public-dataset tables the app serves |
+| `docs/DEMO.md` | Route-by-route walkthrough, with what is real on each screen |
+| `visual-analytics/` | The graph visualisation service the 3D network view talks to |
+| `security-forensics/` | Device, IP and JA3 fingerprinting service |
+| `contracts/` | The data contract between the app and the visualisation service |
+
+Each sub-project has its own README for how that piece works. None of them is the place to begin.
+
+---
+
+## For the submission record
+
+Everything below this line is the original submission write-up, kept as submitted.
 
 ## 📌 TECHFORGE 2026 — SUBMISSION DETAILS
 

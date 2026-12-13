@@ -1,5 +1,7 @@
 ### Visualization Input Contract
 
+> This is one part of MULE-TRACE. Start at the repository README, then open `/start` in the app.
+
 Endpoint / File:
 
 - nodes_viz.json

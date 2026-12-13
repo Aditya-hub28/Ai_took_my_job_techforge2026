@@ -1,5 +1,7 @@
 # 🔍 MuleHunter AI — ai-engine
 
+> This is one part of MULE-TRACE. Start at the repository README, then open `/start` in the app.
+
 > Real-time Graph Neural Network fraud detection. Hunts money mule accounts, laundering rings, and collusive fraud clusters in UPI payment networks — before the money disappears.
 
 ---
