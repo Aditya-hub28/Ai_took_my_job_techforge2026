@@ -14,12 +14,14 @@ import {
   Search,
   Database,
   Radar,
+  Compass,
 } from "lucide-react";
 
-export type ConsoleNav = "queue" | "network" | "flow" | "models" | "audit" | "demo" | "datasets" | "mulehunter";
+export type ConsoleNav = "start" | "queue" | "network" | "flow" | "models" | "audit" | "demo" | "datasets" | "mulehunter";
 export type DataSource = "live" | "sample" | "public" | "unknown";
 
 const NAV: { id: ConsoleNav; label: string; href: string; icon: React.ElementType }[] = [
+  { id: "start", label: "Start here", href: "/start", icon: Compass },
   { id: "queue", label: "Queue", href: "/queue", icon: ListOrdered },
   { id: "network", label: "Network", href: "/network", icon: Share2 },
   { id: "flow", label: "Money flow", href: "/flow", icon: GitBranch },
