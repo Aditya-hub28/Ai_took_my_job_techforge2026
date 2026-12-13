@@ -1,5 +1,7 @@
 # 🔐 JA3 Fingerprint Implementation – Mule-Hunter
 
+> This is one part of MULE-TRACE. Start at the repository README, then open `/start` in the app.
+
 ## 📌 Overview
 The **JA3 Fingerprint module** in Mule-Hunter is used to identify and track clients based on their **TLS handshake characteristics**.
 

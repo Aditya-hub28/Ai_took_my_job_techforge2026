@@ -95,8 +95,12 @@ const NavContent = ({ session, onLinkClick }: { session: any, onLinkClick?: () =
       Home
     </Link>
 
-    <Link href="/queue" onClick={onLinkClick} className="hover:text-[#CAFF33] transition-colors flex items-center gap-1.5 font-bold text-white">
+    <Link href="/start" onClick={onLinkClick} className="hover:text-[#CAFF33] transition-colors flex items-center gap-1.5 font-bold text-white">
       <span className="w-1.5 h-1.5 rounded-full bg-[#CAFF33]" />
+      Start here
+    </Link>
+
+    <Link href="/queue" onClick={onLinkClick} className="hover:text-[#CAFF33] transition-colors">
       Queue
     </Link>
 

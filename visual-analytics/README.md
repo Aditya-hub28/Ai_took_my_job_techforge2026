@@ -1,5 +1,7 @@
 # EIF  – Behavioral Anomaly Detection for Mule-Hunter
 
+> This is one part of MULE-TRACE. Start at the repository README, then open `/start` in the app.
+
 EIF implements **Extended Isolation Forest (EIF)** for detecting behavioral anomalies in financial transaction data within the **Mule-Hunter fraud detection system**.
 
 The model identifies suspicious accounts by analyzing transaction behavior patterns and assigning an **anomaly score**.  

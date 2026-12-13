@@ -38,11 +38,19 @@ export default function Page() {
               By combining graph analytics, machine learning, and explainable AI, MuleTrace empowers investigators to detect, analyze, and act on financial crime with speed and confidence.
             </div>
 
-            <Link href="/network" target="_blank" rel="noopener noreferrer">
-              <button className="bg-[#caff33] hover:bg-[#b8e62e] text-black text-sm p-3 cursor-pointer px-6 rounded-3xl transition-all font-bold">
-                Explore Fraud Network
-              </button>
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link href="/start">
+                <button className="bg-[#caff33] hover:bg-[#b8e62e] text-black text-sm p-3 cursor-pointer px-6 rounded-3xl transition-all font-bold">
+                  Start here →
+                </button>
+              </Link>
+              <Link href="/network" target="_blank" rel="noopener noreferrer">
+                <button className="border border-gray-700 text-gray-300 hover:text-white hover:border-gray-500 text-sm p-3 cursor-pointer px-6 rounded-3xl transition-all font-semibold">
+                  Explore Fraud Network
+                </button>
+              </Link>
+            </div>
+            <p className="text-xs text-gray-500">First time here? Start here walks four screens in about ten minutes.</p>
           </div>
 
           {/* Right side content */}

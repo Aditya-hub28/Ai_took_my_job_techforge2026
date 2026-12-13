@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import ConsoleShell from "../components/console/ConsoleShell";
+import { InlineDetail, ScreenIntro } from "../components/console/ScreenIntro";
 import { Chip, Help, PrimaryButton } from "../components/console/ui";
 
 type Metric = {
@@ -77,10 +78,11 @@ export default function MuleHunterPage() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h1 className="text-[22px] font-semibold tracking-tight text-white">MuleHunter method</h1>
-              <p className="mt-1 max-w-[760px] text-[14px] leading-snug text-[#9AA3B0]">
-                RBI publishes the shape of its mule-account model but not its internals. This screen separates the two:
-                what is on the record, then what we built from it and how it did on the public dataset.
-              </p>
+              <ScreenIntro
+                line="What RBI publishes about its mule-account model, and what we built from that public description."
+                more="RBI publishes the shape of the model but not its internals. The first panel is what is on the record, with the citation for each line. The second is our reimplementation and how it did on the public dataset, next to a simple rule baseline so the numbers have something to sit against."
+                moreLabel="What this screen does"
+              />
             </div>
             <Link href="/datasets">
               <PrimaryButton>See the dataset behind these numbers</PrimaryButton>
@@ -119,10 +121,15 @@ export default function MuleHunterPage() {
 
               <section className="rounded-lg border border-[#1C2027] bg-[#0D0F13] p-4">
                 <h2 className="text-[15px] font-semibold text-white">Our reimplementation, scored the way they describe it</h2>
-                <p className="mt-1 max-w-[900px] text-[13px] leading-relaxed text-[#8A929E]">
-                  Features come from {d.method.split.feature_window} only. Labels come from transfers on{" "}
-                  {d.method.split.label_window} only, so the test always looks at a later period than the history it
-                  was given. {num(d.method.split.accounts_scored)} accounts were scored.
+                <p className="mt-1 flex flex-wrap items-center gap-2 text-[13px] leading-relaxed text-[#8A929E]">
+                  <span>
+                    Trained on earlier days, tested on later days: {num(d.method.split.accounts_scored)} accounts scored.
+                  </span>
+                  <InlineDetail label="How the split works">
+                    Features come from {d.method.split.feature_window} only. Labels come from transfers on{" "}
+                    {d.method.split.label_window} only, so the test always looks at a later period than the history it
+                    was given.
+                  </InlineDetail>
                 </p>
                 <p className="mt-1 max-w-[900px] text-[13px] leading-relaxed text-[#8A929E]">
                   Excluded from the test window: {d.method.split.excluded_tail}.

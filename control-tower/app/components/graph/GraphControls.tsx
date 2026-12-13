@@ -15,9 +15,9 @@ interface GraphControlsProps {
   onSearch: () => void;
   onReset: () => void;
   // stats
-  totalNodes: number;
-  fraudNodes: number;
-  rings: number;
+  totalNodes: number | null;
+  fraudNodes: number | null;
+  rings: number | null;
 }
 
 export default function GraphControls({
@@ -36,7 +36,9 @@ export default function GraphControls({
   rings,
 }: GraphControlsProps) {
   const fraudPct =
-    totalNodes > 0 ? ((fraudNodes / totalNodes) * 100).toFixed(1) : "0";
+    totalNodes != null && fraudNodes != null && totalNodes > 0
+      ? ((fraudNodes / totalNodes) * 100).toFixed(1)
+      : null;
 
   return (
     <aside
@@ -72,9 +74,9 @@ export default function GraphControls({
         style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}
       >
         {[
-          { label: "Nodes", value: totalNodes.toLocaleString(), color: "#60a5fa" },
-          { label: "Fraud", value: fraudNodes.toLocaleString(), color: "#ef4444" },
-          { label: "Rings", value: rings.toString(), color: "#facc15" },
+          { label: "Nodes", value: totalNodes == null ? "—" : totalNodes.toLocaleString(), color: "#60a5fa" },
+          { label: "Fraud", value: fraudNodes == null ? "—" : fraudNodes.toLocaleString(), color: "#ef4444" },
+          { label: "Rings", value: rings == null ? "—" : rings.toString(), color: "#facc15" },
         ].map(({ label, value, color }) => (
           <div
             key={label}
@@ -90,6 +92,11 @@ export default function GraphControls({
           </div>
         ))}
       </div>
+      {totalNodes == null && (
+        <p className="px-4 py-2 text-[11px] leading-snug" style={{ color: "#6b7280", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+          No graph has been drawn in this session, so there are no counts to show yet.
+        </p>
+      )}
 
       {/* Search */}
       <div

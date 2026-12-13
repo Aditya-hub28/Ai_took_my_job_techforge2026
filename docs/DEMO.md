@@ -1,5 +1,8 @@
 # Walking through the console
 
+**In a hurry? Open `/start` in the app.** It is four steps, about ten minutes, and
+it ends with you closing a case. This file is the longer version.
+
 Written for the morning after the overnight rebuild. Every route below was
 opened in a headless browser at 1366x768 and looked at, not just compiled.
 
@@ -27,7 +30,6 @@ a service is missing the screen says so in a sentence instead of showing a zero.
 | `/datasets` | Dataset selector: sample network or public dataset, with licence, source and measured metrics for each | Both are described from their own files |
 | `/mulehunter` | What RBI publishes about MuleHunter.AI, what we reimplemented, the measured result, and what we added | Method numbers are ours, computed on the public dataset |
 | `/dashboard` | Model workspace: GNN, EIF, identity, fusion, rings, clusters, blockchain, metrics, simulator | Sample where a service is not running |
-| `/stats` | Dataset statistics | Sample where marked |
 | `/network` | Live graph view, with a plain fallback when WebGL is unavailable | Sample |
 | `/demo` | Payment demo; the status badge is a real backend check, not a hardcoded "Live" | Backend check is real |
 | `/login` | Login form for the three roles | Demo only: the seed credentials are printed on the page, so this build has no real access control |
