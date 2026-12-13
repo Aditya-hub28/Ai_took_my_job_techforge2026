@@ -62,7 +62,13 @@ export default function NetworkPage() {
   const [searchTrigger, setSearchTrigger] = useState<string>("");
 
   // ── Stats lifted from graph ──
-  const [stats, setStats] = useState({ totalNodes: 0, fraudNodes: 0, rings: 0 });
+  // Null until the graph actually reports. A zero here would look like a
+  // measurement when the truth is that nothing has been drawn yet.
+  const [stats, setStats] = useState<{ totalNodes: number | null; fraudNodes: number | null; rings: number | null }>({
+    totalNodes: null,
+    fraudNodes: null,
+    rings: null,
+  });
 
   // The 3D canvas needs WebGL; check before mounting so a machine without it
   // gets a sentence instead of a blank screen.
