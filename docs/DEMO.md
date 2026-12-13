@@ -1,5 +1,8 @@
 # Walking through the console
 
+**In a hurry? Open `/start` in the app.** It is four steps, about ten minutes, and
+it ends with you closing a case. This file is the longer version.
+
 Written for the morning after the overnight rebuild. Every route below was
 opened in a headless browser at 1366x768 and looked at, not just compiled.
 
